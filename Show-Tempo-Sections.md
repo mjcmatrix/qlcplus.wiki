@@ -1,6 +1,6 @@
 # Show Tempo Sections
 
-The newest and most involved feature on the fork — proposed to the maintainer on the forum with no response so far, so testing feedback here is especially welcome.
+The newest and most involved feature on the fork, so testing feedback is especially welcome.
 
 ## The problem
 
@@ -44,7 +44,17 @@ Nothing on this page has been merged upstream yet.
 
 *How to use it:* select the audio items to add sections for, then **Add sections from the selected items** with **Detect the BPM of each item from its audio** ticked (remembered across restarts). Detection runs in the background over all selected items; a review dialog then lists each result with its agreement percentage — a wandering or live-band track gets its average — and a ½ / ×2 button to correct an octave error before anything is added. Untick an item to skip adding a section for it. A track with no detectable beat is flagged "not found" and defaults to the current global BPM for review rather than being silently skipped.
 
-![The BPM auto-detect workflow: dialog, review list, sections placed with their detected tempo](images/bpm-detect-comparison.png)
+*1. Adding the sections, with detection ticked:*
+
+![The Tempo sections dialog with "Detect the BPM of each item from its audio" ticked](images/bpm-detect-1-dialog.png)
+
+*2. Reviewing the results — agreement percentages, the ½ / ×2 octave corrections, and one track with no detectable beat:*
+
+![The Detected tempos review dialog listing 12 tracks with their detected BPM](images/bpm-detect-2-review.png)
+
+*3. The sections placed on the tempo lane, each carrying its detected tempo and its own beat grid:*
+
+![The tempo lane showing two sections at 128 BPM and 123.37 BPM with their beat rulers](images/bpm-detect-3-sections.png)
 
 **Toolbar beat/bar indicator.** *(Fork [#65](https://github.com/mjcmatrix/qlcplus/pull/65))* A "Tempo: <BPM>" label and a flashing beat/bar indicator in the main toolbar, driven by the currently open Show's active tempo section during playback — separate from, and independent of, the existing global BPM indicator.
 

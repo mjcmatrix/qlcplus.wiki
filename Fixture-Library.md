@@ -22,4 +22,4 @@ New and corrected fixture definitions. No headline features here — just additi
 ### Reverted
 
 - Pulse LED BAR 320: was retyped from LED Bar (Pixels) to LED Bar (Beams) as a workaround, because LED Bar (Pixels) fixtures cast no light in the 3D view and so read as dark on stage. That underlying problem is now fixed properly — see [LED Bar (Pixels) lights the scene](3D-View#new-on-the-fork-not-yet-merged-upstream) — so the retyping workaround has been reverted; the fixture is LED Bar (Pixels) again, matching how it's actually built. *(Fork [#12](https://github.com/mjcmatrix/qlcplus/pull/12), reverted by commit `88e631804` on fork `master`)*
-  > ❌ **Upstream:** was sent as [#2124](https://github.com/mcallegari/qlcplus/pull/2124), closed/rejected — since reverted on the fork too, no longer proposed
+  > ❌ **Upstream:** was sent as [#2124](https://github.com/mcallegari/qlcplus/pull/2124), closed without merging — since reverted on the fork too, no longer proposed

@@ -4,7 +4,7 @@ The Show Manager timeline editor: selection, editing gestures, playback control 
 
 ## Headline features
 
-Nothing on this page has been merged upstream yet — most of it is proposed to the maintainer as grouped bundles rather than individual PRs.
+Nothing on this page has been merged upstream yet; most of it is grouped into bundles rather than being queued as individual PRs.
 
 ### New on the fork (not yet merged upstream)
 
@@ -18,7 +18,7 @@ Nothing on this page has been merged upstream yet — most of it is proposed to 
 
 *How to use it:* hold **Ctrl** and drag from an empty part of the timeline to draw the box — only items lying *entirely* inside it are selected, not ones it merely crosses. Add **Shift** to add the box's items to the current selection instead of replacing it. Without a free hand for Ctrl, press the **Box select** button in the right panel first; it draws one box on the next drag (or pops back up on a click that doesn't drag) and needs no modifier key. Drag the mouse past the left or right edge of the timeline while drawing and it scrolls to follow, speeding up the further past the edge you go, so a box can cover more than one screen's worth of items.
 
-![Drawing a box, scrolling past the edge, and the resulting selection](images/box-select-comparison.png)
+![Three stages of a box selection: drawing the box, scrolling past the timeline edge, and the resulting selection](images/box-select-comparison.png)
 
 **Cut, copy and paste.** *(Fork [#53](https://github.com/mjcmatrix/qlcplus/pull/53))* Ctrl+X/C/V cut, copy and paste Show items, with a Cut button next to Copy. Cut items stay in place, dimmed, until the next paste moves them (undoable). Paste is now all-or-nothing: if any item would overlap or run out of tracks, nothing pastes and a dialog explains why, rather than silently dropping the ones that don't fit.
 

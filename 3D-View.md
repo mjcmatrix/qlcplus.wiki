@@ -65,7 +65,7 @@ Nothing to configure — this is just how LED Bar (Pixels) fixtures render from 
 > ➖ **Upstream:** fork-only, not sent
 
 **3D view/custom items selection sync and property fixes.** *(Fork [#18](https://github.com/mjcmatrix/qlcplus/pull/18), [#25](https://github.com/mjcmatrix/qlcplus/pull/25), [#26](https://github.com/mjcmatrix/qlcplus/pull/26), [#33](https://github.com/mjcmatrix/qlcplus/pull/33), [#35](https://github.com/mjcmatrix/qlcplus/pull/35))* A bundle of related fixes: the 3D view selection and the custom items list now stay in sync; Position/Rotation/Scale fields no longer show stale values after a shrinking multi-selection or an undo/redo; mixed fixture + custom item selections move relatively instead of all teleporting to one typed value; plain clicks behave consistently; a selected fixture is now highlighted in the Fixtures panel as soon as it opens.
-> 🔀 **Upstream:** mixed — [#2127](https://github.com/mcallegari/qlcplus/pull/2127) open, [#2130](https://github.com/mcallegari/qlcplus/pull/2130) ❌ closed/superseded, [#2131](https://github.com/mcallegari/qlcplus/pull/2131) open
+> 🔀 **Upstream:** mixed — [#2127](https://github.com/mcallegari/qlcplus/pull/2127) open, [#2130](https://github.com/mcallegari/qlcplus/pull/2130) ❌ closed, superseded by later work, [#2131](https://github.com/mcallegari/qlcplus/pull/2131) open
 
 **White fixtures tinted by their bulb colour temperature.** *(Fork [#73](https://github.com/mjcmatrix/qlcplus/pull/73))* A plain white fixture used to render as pure white whatever it really is, so a 3200 K tungsten-ish par and a 6500 K daylight one looked identical. The 3D view now tints such a fixture's light by the `ColourTemperature` in its definition, converted through the Planckian locus and normalised so it changes the colour but not the brightness.
 
@@ -95,13 +95,13 @@ Nothing to configure — it applies wherever a fixture definition declares a col
 - **Inverse-square falloff levels off near the lens** instead of shooting up, using a 1 m softening distance (about five apertures, the usual rule of thumb for where a point-source model stops holding). A curtain lit from 0.6 m away went from a ~45× boost to ~12.5×, so close-in flats and curtains no longer blow out, while exposure at the reference throw is unchanged.
 - **The colour temperature tint is adapted to D50**, von Kries style, so warm fixtures read warm rather than orange.
 
-> ➖ **Upstream:** fork-only for now, since it builds on Lumens (which upstream closed)
+> ➖ **Upstream:** fork-only, since it builds on the fork's Lumens rendering
 
 **Per-fixture light output trim (experimental).** *(Fork [#77](https://github.com/mjcmatrix/qlcplus/pull/77))* Datasheet Lumens figures are optimistic, inconsistent between manufacturers, and say nothing about a lamp's age or a diffuser someone taped over it. A per-fixture **Output trim** (0–400%) applies on top of the Lumens scaling, as a manual correction for fixtures that don't look in the room the way their datasheet says they should.
 
 *How to use it:* turn **Lumens** on, then select one or more fixtures in the 3D view — a **Light output** section appears in the settings panel with the trim percentage for the selection. 100% is untouched; drop it for a fixture rendering brighter than reality, raise it for one rendering dimmer. The trim is per fixture and saved in the project, and only fixtures actually trimmed are written to the file. The section is hidden when Lumens is off, since there's no photometric scaling to trim.
 
-> ➖ **Upstream:** not sent — it builds on Lumens, which upstream closed
+> ➖ **Upstream:** not sent, since it builds on the fork's Lumens rendering
 > 🔧 **Fork status:** fork PR [#77](https://github.com/mjcmatrix/qlcplus/pull/77) still open, not yet merged to fork `master`
 
 ## Minor fixes and changes
