@@ -1,0 +1,121 @@
+# 3D View
+
+Rendering, lighting realism, custom scene items and selection handling for the 3D View.
+
+*The pair below is QLC+'s 3D view of the venue this fork is tested against, next to a photo of the real thing — with Lumens on, Fixture light at 100%, Beam edge softness at 100% and Ambient light down at 2%. It's several settings working together, not any one of them in isolation; see each feature's own entry below for what it does on its own. (Rendered before the Lumens corrections further down, which changed the overall exposure.)*
+
+![QLC+'s 3D view of a real venue, next to a photo of the real thing](images/3dview-overview-comparison.png)
+
+## Headline features
+
+### Merged upstream
+
+**LED Bar (Beams) render beams.** *(Fork [#4](https://github.com/mjcmatrix/qlcplus/pull/4))* LED Bar (Beams) fixtures used to render as a bare, unlit cuboid; they now emit a real beam per cell, with cost scaling only with the number of lit cells rather than the total cell count.
+> ✅ **Upstream:** merged ([mcallegari/qlcplus#2115](https://github.com/mcallegari/qlcplus/pull/2115))
+
+### New on the fork (not yet merged upstream)
+
+**Fixture light setting.** *(Fork [#3](https://github.com/mjcmatrix/qlcplus/pull/3))* A "Fixture light" percentage in the Rendering settings, a global multiplier on the light fixtures cast onto surfaces — the deferred renderer accumulates light additively and saturates a busy rig to flat white with nothing to pull it back; this gives that control.
+
+*How to use it:* open the 3D view settings panel → **Rendering** → **Fixture light**, and drag the percentage down until a busy rig stops clipping to white. It's a single global gain, so one value has to work for the whole rig; it's the frame's overall exposure, not the balance between fixtures (that's what **Lumens**, below, adds).
+
+<!-- TODO: screenshot/clip isolating just this setting (the page intro image shows it combined with several other changes) -->
+
+> ➖ **Upstream:** not yet sent individually (part of the persisted-rendering-settings chain)
+
+**Rendering settings persist in the project.** *(Fork [#2](https://github.com/mjcmatrix/qlcplus/pull/2))* Quality, Ambient light, Smoke amount and Show FPS now survive a restart instead of reverting to defaults every launch.
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2116](https://github.com/mcallegari/qlcplus/pull/2116))
+
+**Stage curtain custom item.** *(Fork [#6](https://github.com/mjcmatrix/qlcplus/pull/6))* A pleated stage curtain mesh, available through Custom items like any other environment object, with tiling so it can be widened across a stage without stretching its pleats.
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2119](https://github.com/mcallegari/qlcplus/pull/2119))
+
+*(Pictured below, lit by a fixture with beam edge softness applied — see the next entry.)*
+
+**Custom item name and base colour.** *(Fork [#19](https://github.com/mjcmatrix/qlcplus/pull/19))* A custom item (e.g. a curtain or backdrop mesh) can now be given its own name and a base colour that tints the mesh's own materials without flattening their shading — so the same mesh can be a red curtain here and a black backdrop there.
+
+*How to use it:* select a custom item (in the 3D view, or its row in the settings panel's **Custom items** list) — the **Name** field and a colour swatch appear above the list. Click the swatch to open the colour picker; the colour applies to every item in the selection. The Name field only enables for a single selected item, since a name identifies one item and a colour can be shared by many. Leaving the colour at its default renders the mesh exactly as it always did.
+
+<!-- TODO: screenshot/clip: two identical curtain meshes, one uncoloured and one recoloured red, showing the folds still shade correctly -->
+
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2128](https://github.com/mcallegari/qlcplus/pull/2128))
+
+**Base colour for the built-in stage.** *(Fork [#76](https://github.com/mjcmatrix/qlcplus/pull/76))* The four built-in stages (Simple, Box, Rock, Theatre) were a fixed light grey, which reflects a lot of light and reads nothing like a black box or a dark deck. A **Color** row in the settings panel's **Environment** section now sets the stage's base colour, defaulting to that same light grey so existing projects render unchanged.
+
+*How to use it:* 3D view settings panel → **Environment** → **Color**, and pick a colour with the same picker used for custom items. The stage updates live, and the colour is stored in the project (only once it's been changed, so older QLC+ versions still read the file). Custom mesh items keep their own colours — this is just the built-in stage.
+
+> ➖ **Upstream:** not yet sent individually
+
+**Beam edge softness, driven by the focus channel.** *(Fork [#20](https://github.com/mjcmatrix/qlcplus/pull/20))* Every beam used to cut off perfectly sharply. A new "Beam edge softness" Rendering setting adds a soft penumbra to the beam edge, and a fixture's Focus channel (where it has one) drives it live. Defaults to 0 (off), so existing projects render unchanged.
+
+*How to use it:* 3D view settings panel → **Rendering** → **Beam edge softness** sets the base penumbra width, as a fraction of the beam's cone radius so it scales sensibly with zoom. On a fixture with a Focus channel, moving Focus then softens or sharpens the beam live on top of that base setting — run from softest at one end to sharpest at the other, since the renderer approximates "focused" as "sharper" rather than modelling a real focal distance.
+
+![A soft-edged pool and wash on the stage curtain mesh, focus channel driving the penumbra](images/beam-edge-softness.png)
+
+> ➖ **Upstream:** not yet sent individually
+
+**LED Bar (Pixels) lights the scene.** *(Fork [#27](https://github.com/mjcmatrix/qlcplus/pull/27))* Pixel bars used to contribute only a bloom halo around their own housing and cast no light on anything; they now light the surfaces they're aimed at, with their own LED array visibly lit, a soft wash-style edge, and their emitter count bounded by grouping cells into light zones so a 300+ cell bar doesn't cost one shadow pass per cell. This also removed the need for the earlier workaround of retyping some LED Bar (Pixels) fixtures as LED Bar (Beams) just to get light out of them — see [Fixture Library](Fixture-Library#reverted). Documented in fork docs [mjcmatrix/qlcplus-docs#4](https://github.com/mjcmatrix/qlcplus-docs/pull/4).
+
+Nothing to configure — this is just how LED Bar (Pixels) fixtures render from now on.
+
+![LED Bar (Pixels) before and after: dark housing vs. a lit curtain wash](images/ledbar-pixels-comparison.png)
+
+> ➖ **Upstream:** not yet sent individually
+
+**Multi-head RGBW colour compositing.** *(Fork [#64](https://github.com/mjcmatrix/qlcplus/pull/64))* A single-mesh fixture (e.g. a moving head with several independently addressable RGBW zones under one lens) used to show only the last head's colour in the 3D view, with the others silently dropped. The heads are now composited into one intensity-weighted colour.
+> ➖ **Upstream:** fork-only, not sent
+
+**3D view/custom items selection sync and property fixes.** *(Fork [#18](https://github.com/mjcmatrix/qlcplus/pull/18), [#25](https://github.com/mjcmatrix/qlcplus/pull/25), [#26](https://github.com/mjcmatrix/qlcplus/pull/26), [#33](https://github.com/mjcmatrix/qlcplus/pull/33), [#35](https://github.com/mjcmatrix/qlcplus/pull/35))* A bundle of related fixes: the 3D view selection and the custom items list now stay in sync; Position/Rotation/Scale fields no longer show stale values after a shrinking multi-selection or an undo/redo; mixed fixture + custom item selections move relatively instead of all teleporting to one typed value; plain clicks behave consistently; a selected fixture is now highlighted in the Fixtures panel as soon as it opens.
+> 🔀 **Upstream:** mixed — [#2127](https://github.com/mcallegari/qlcplus/pull/2127) open, [#2130](https://github.com/mcallegari/qlcplus/pull/2130) ❌ closed/superseded, [#2131](https://github.com/mcallegari/qlcplus/pull/2131) open
+
+**White fixtures tinted by their bulb colour temperature.** *(Fork [#73](https://github.com/mjcmatrix/qlcplus/pull/73))* A plain white fixture used to render as pure white whatever it really is, so a 3200 K tungsten-ish par and a 6500 K daylight one looked identical. The 3D view now tints such a fixture's light by the `ColourTemperature` in its definition, converted through the Planckian locus and normalised so it changes the colour but not the brightness.
+
+Nothing to configure — it applies wherever a fixture definition declares a colour temperature, and only to heads with no colour channels of their own (so RGB/CMY fixtures are untouched). A definition with no colour temperature, or one outside 1667–25000 K, renders pure white exactly as before, and the 2D view is unchanged. The tint is adapted to D50 (see the Lumens corrections below), so a 3200 K par reads as a warm white rather than orange — as the eye in the room, or a white-balanced camera, would see it.
+
+> ➖ **Upstream:** not yet sent individually
+
+**Lumens (experimental photometric rendering).** *(Fork [#21](https://github.com/mjcmatrix/qlcplus/pull/21))* An opt-in "Lumens (experimental)" Rendering checkbox that scales each fixture's light by its real output (from the fixture definition's Lumens/beam-angle data) and applies inverse-square distance falloff, so a mixed rig shows the balance it would really have instead of every fixture casting identical flat light. Off by default; existing projects unaffected. Kept on the fork.
+
+*How to use it:* 3D view settings panel → **Rendering** → tick **Lumens (experimental)**. Three things change together: each fixture is scaled against the brightest emitter in the project by its real candela (lumens spread over its beam angle), zooming a beam in concentrates its light instead of only narrowing the cone, and light falls off with distance by the inverse square, measured against the mean hang height of the rig's visible fixtures. A fixture whose definition has no Lumens data renders at the rig's median output rather than going dark, so an incomplete library never produces a black hole in the rig. Pairs with the two settings around it: **Fixture light** above sets the overall exposure, Lumens sets the balance between fixtures, and **Output trim** below corrects an individual fixture by hand.
+
+*Below: the same wash rendered with Lumens off (flat, every fixture equally bright) and on (real output and falloff), next to a photo of the real venue.*
+
+![Lumens off vs on, compared against a photo of the real venue](images/lumens-comparison.png)
+
+*Distance falloff on its own, same rig, fixtures at different heights above the floor: without Lumens the wash floods the whole floor at one flat brightness; with it, light falls off by the inverse square of the distance it travelled, so the pool reads as a pool rather than a flat fill.*
+
+![Lumens off vs on isolating distance falloff: a flat flood vs. a falling-off pool of light](images/lumens-falloff-comparison.png)
+
+> ❌ **Upstream:** sent as [mcallegari/qlcplus#2129](https://github.com/mcallegari/qlcplus/pull/2129), closed without merging
+
+**Lumens corrections: hidden fixtures, missing data, emitter mix and the near field.** *(Fork [#74](https://github.com/mjcmatrix/qlcplus/pull/74))* Five corrections to the Lumens rendering above, from running it against a real rig:
+
+- **Hidden items no longer skew the reference throw.** Projects often park unused fixtures hidden at the origin; counting them halved the reference distance and made the whole frame render around 4× darker than intended. On the test rig the reference went from 2.05 m over 49 items to 4.02 m over the 25 visible ones. *Existing Lumens projects will look brighter after this — drop **Fixture light** to compensate.*
+- **A fixture with no Lumens data now renders at the rig's median output** rather than matching the brightest one, so an incomplete library no longer produces a handful of implausibly bright fixtures.
+- **A head's emitters are added up rather than blended**, so the definition's Lumens figure corresponds to every emitter at full — an RGB+W head at half red and blue now reads as a fraction of its rated output instead of as a full-output fixture. W, amber and lime count fully, indigo at half, UV at a quarter. The W emitter also picks up the bulb colour temperature here, which lifts that limitation of #73 when Lumens is on.
+- **Inverse-square falloff levels off near the lens** instead of shooting up, using a 1 m softening distance (about five apertures, the usual rule of thumb for where a point-source model stops holding). A curtain lit from 0.6 m away went from a ~45× boost to ~12.5×, so close-in flats and curtains no longer blow out, while exposure at the reference throw is unchanged.
+- **The colour temperature tint is adapted to D50**, von Kries style, so warm fixtures read warm rather than orange.
+
+> ➖ **Upstream:** fork-only for now, since it builds on Lumens (which upstream closed)
+
+**Per-fixture light output trim (experimental).** *(Fork [#77](https://github.com/mjcmatrix/qlcplus/pull/77))* Datasheet Lumens figures are optimistic, inconsistent between manufacturers, and say nothing about a lamp's age or a diffuser someone taped over it. A per-fixture **Output trim** (0–400%) applies on top of the Lumens scaling, as a manual correction for fixtures that don't look in the room the way their datasheet says they should.
+
+*How to use it:* turn **Lumens** on, then select one or more fixtures in the 3D view — a **Light output** section appears in the settings panel with the trim percentage for the selection. 100% is untouched; drop it for a fixture rendering brighter than reality, raise it for one rendering dimmer. The trim is per fixture and saved in the project, and only fixtures actually trimmed are written to the file. The section is hidden when Lumens is off, since there's no photometric scaling to trim.
+
+> ➖ **Upstream:** not sent — it builds on Lumens, which upstream closed
+> 🔧 **Fork status:** fork PR [#77](https://github.com/mjcmatrix/qlcplus/pull/77) still open, not yet merged to fork `master`
+
+## Minor fixes and changes
+
+### Merged upstream
+
+- Normalise the G-buffer normal when shading fixture light, fixing incorrect lighting angles. *(Fork [#8](https://github.com/mjcmatrix/qlcplus/pull/8))*
+  > ✅ **Upstream:** merged ([#2120](https://github.com/mcallegari/qlcplus/pull/2120))
+- The "Show FPS" setting now survives switching away from the 3D view and back, instead of resetting every time. *(Fork [#1](https://github.com/mjcmatrix/qlcplus/pull/1))*
+  > ✅ **Upstream:** merged ([#2114](https://github.com/mcallegari/qlcplus/pull/2114))
+
+### New on the fork (not yet merged upstream)
+
+- Rebuild the 3D view frame graph when the render quality changes, so switching quality takes effect immediately instead of only on next view entry. *(Fork [#29](https://github.com/mjcmatrix/qlcplus/pull/29))*
+  > 🕓 **Upstream:** open, not yet merged ([#2132](https://github.com/mcallegari/qlcplus/pull/2132))
+- Merge fix: removed a duplicated `beamEdgeSoftness` declaration that broke shader compilation after two branches both added it. *(Fork [#30](https://github.com/mjcmatrix/qlcplus/pull/30))*
+- Fixed the 3D view rendering underneath the settings panel, off-centring the camera on a partly hidden area. *(Fork [#33](https://github.com/mjcmatrix/qlcplus/pull/33))*

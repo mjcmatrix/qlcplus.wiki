@@ -1,0 +1,63 @@
+# Show Tempo Sections
+
+The newest and most involved feature on the fork — proposed to the maintainer on the forum with no response so far, so testing feedback here is especially welcome.
+
+## The problem
+
+A Show that plays several songs one after another, each at its own BPM, can't keep Beats-tempo Chasers in time with the music: the Show's BPM ruler and every Beats-tempo Function follow one global master BPM, with no way to say "this song is 128 BPM and its first downbeat is here." This affects band/artist playback, theatre and dance numbers, recitals and fitness classes, music-synced displays, and anywhere a Chaser needs to land on the beat of pre-known music.
+
+## Headline features
+
+Nothing on this page has been merged upstream yet.
+
+### New on the fork (not yet merged upstream)
+
+**Tempo sections lane.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))* A lane under the ruler holds sections, each with a start, length, BPM (decimals allowed), beats-per-bar and a name — normally one per song, lined up with its audio item by hand.
+
+![Two tempo sections on the lane, each named and showing its own BPM and bar numbers](images/tempo-lane.png)
+
+*How to use it:*
+1. Click the drum-icon toolbar button to show the tempo lane under the ruler (a Show that already has sections shows it automatically).
+2. **Add a section at the cursor** (lane header button) — it runs up to the next section, or one minute — or select one or more audio items on the timeline first and click **Add sections from the selected items** to create one section per item, matched to its start and length. If a new section would overlap an existing one, a dialog offers to let it take over from its start, cutting the old section short; the tempo always changes right at the start of the next song.
+3. A new section opens its editor immediately, since a tempo always needs setting — enter its name, BPM (decimals allowed, e.g. 127.5) and beats per bar. Tap a section any time to select it, then use the lane's **Edit**, **Split at cursor** or **Delete** buttons; double-click or right-click a section to jump straight to its editor.
+4. Drag a section's body to move it, or its edges to resize it. Sections stop at their neighbours and snap to Show item edges, so a section can sit back to back with the next and line up exactly with its audio item.
+
+*Note:* moving or re-timing a section never moves the Show items themselves — only the beat grid and playback timing change.
+
+**Beat clock from Show time.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56), [#59](https://github.com/mjcmatrix/qlcplus/pull/59))* While a section is active, Beats-tempo Chasers and Sequences in the Show step on that section's beat grid, computed from Show time so there's no drift and the global beat generator is never involved. This now also applies to Beats-tempo Chasers reached through Collections, not just ones placed directly on a track.
+
+**Items converted to milliseconds, once.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))* A Show gets a saved flag the first time it gets a tempo section; its Beats-tempo items are converted to milliseconds at that point (nothing moves on screen) and never converted back. The ruler stays purely a display choice — switching between Time and BPM markers never moves or converts anything.
+
+**Chaser tempo converter.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56), [#59](https://github.com/mjcmatrix/qlcplus/pull/59), [#61](https://github.com/mjcmatrix/qlcplus/pull/61))* Turns Time-tempo Chasers into Beats-tempo (and back) at a section's BPM, with a full step-by-step preview and one undo. Can convert in place or as a clone; can now also convert Chasers reached through Collections (copying the Collection chain rather than mutating a shared Collection), across a selection, the whole Show, or all Shows at once, and skips Chasers already at the target tempo.
+
+*How to use it:*
+1. Open the converter from the Show Manager toolbar (enabled once the selection includes at least one Chaser) or from the button next to the tempo type selector in the Chaser editor itself — both open the same dialog.
+2. Pick a **BPM source**: the tempo section under each item's start (the default), a specific section chosen from a list, or a typed BPM.
+3. Check the preview — every step's hold, fade in and fade out is shown rounded to the nearest ¼ beat by default (⅛, ½ or whole beat also available), e.g. "300 ms → ¾ beat". Nothing non-zero ever rounds down to 0, and infinite holds stay infinite.
+4. Choose **in place** (changes the Chaser itself, everywhere it's used — the dialog lists those uses first) or **as a clone** (creates a new "Name (beats)" Chaser and repoints only the chosen Show items to it).
+5. If the selection spans songs at different tempos, choose **one Beats Chaser per tempo** (each song keeps its original feel) or **one Beats Chaser for all** at a single chosen BPM.
+6. Apply — the whole thing, including any repointed items, is one undo step.
+
+*Note:* if a target Chaser is linked to a Virtual Console Speed Dial, the dialog warns — a Speed Dial writes its time straight into the Function's fade/duration fields without checking tempo type, so it would write beats where it means milliseconds once the Chaser converts.
+
+**BPM auto-detect from audio (experimental).** *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))* When adding tempo sections from selected audio items, BPM can now be detected automatically from the audio rather than defaulting to 120. Multiple items are analysed in the background; results are listed for review (with ½/×2 corrections for octave errors) before anything is added. Reuses the existing beat-tracking engine code — no new dependency. Marked experimental: accuracy is best on steady, clearly percussive tracks; a wandering or beat-light song may need manual correction.
+
+*How to use it:* select the audio items to add sections for, then **Add sections from the selected items** with **Detect the BPM of each item from its audio** ticked (remembered across restarts). Detection runs in the background over all selected items; a review dialog then lists each result with its agreement percentage — a wandering or live-band track gets its average — and a ½ / ×2 button to correct an octave error before anything is added. Untick an item to skip adding a section for it. A track with no detectable beat is flagged "not found" and defaults to the current global BPM for review rather than being silently skipped.
+
+![The BPM auto-detect workflow: dialog, review list, sections placed with their detected tempo](images/bpm-detect-comparison.png)
+
+**Toolbar beat/bar indicator.** *(Fork [#65](https://github.com/mjcmatrix/qlcplus/pull/65))* A "Tempo: <BPM>" label and a flashing beat/bar indicator in the main toolbar, driven by the currently open Show's active tempo section during playback — separate from, and independent of, the existing global BPM indicator.
+
+**Delete all tempo sections.** *(Fork [#58](https://github.com/mjcmatrix/qlcplus/pull/58))* Shift+click the tempo lane's delete button removes every section in the current Show in one undo step, after confirmation.
+
+**Insert/remove time range interaction.** *(Fork [#67](https://github.com/mjcmatrix/qlcplus/pull/67))* Removing or inserting a time range (see [Show Manager](Show-Manager)) correctly moves, crops and splits tempo sections that fall across the edited range, re-anchoring the beat grid of whatever's left on its own downbeat.
+
+## Minor fixes and changes
+
+Nothing on this page has been merged upstream yet.
+
+### New on the fork (not yet merged upstream)
+
+- Tempo section editor reachable from the lane or by selecting a range directly in the section editor. *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))*
+- Sections already covering an audio item's start can be re-detected in place without deleting them first. *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))*
+- The BPM auto-detect choice (on/off) is remembered across restarts. *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))*
