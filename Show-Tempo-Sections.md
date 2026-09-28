@@ -58,6 +58,8 @@ Nothing on this page has been merged upstream yet.
 
 **Toolbar beat/bar indicator.** *(Fork [#65](https://github.com/mjcmatrix/qlcplus/pull/65))* A "Tempo: <BPM>" label and a flashing beat/bar indicator in the main toolbar, driven by the currently open Show's active tempo section during playback — separate from, and independent of, the existing global BPM indicator.
 
+![The toolbar's global BPM indicator next to the new Tempo indicator, showing the active section's BPM and beat number during playback](images/toolbar-tempo-indicator.png)
+
 **Delete all tempo sections.** *(Fork [#58](https://github.com/mjcmatrix/qlcplus/pull/58))* Shift+click the tempo lane's delete button removes every section in the current Show in one undo step, after confirmation.
 
 **Insert/remove time range interaction.** *(Fork [#67](https://github.com/mjcmatrix/qlcplus/pull/67))* Removing or inserting a time range (see [Show Manager](Show-Manager)) correctly moves, crops and splits tempo sections that fall across the edited range, re-anchoring the beat grid of whatever's left on its own downbeat.
