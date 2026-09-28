@@ -27,7 +27,7 @@ A few of the 3D View items *have* made it upstream — LED Bar (Beams) beam rend
 * **[3D View](3D-View#minor-fixes-and-changes)** — incorrect lighting angles from an unnormalised G-buffer normal, render quality changes not taking effect until the view was re-entered, the camera off-centring behind the settings panel
 * **[Function Manager](Function-Manager#minor-fixes-and-changes)** — tree corruption when cloning the same Function twice, duplicate rows after a rename, new items landing at the root instead of inside the selection
 * **[Fixture Library](Fixture-Library)** — the fixture name painting over its own icon, plus corrected and new fixture definitions
-* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, each reproduced before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles ready to go upstream
+* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles ready to go upstream
 
 ### Experimental features
 
