@@ -27,4 +27,6 @@ Nothing on this page has been merged upstream yet.
 ### New on the fork (not yet merged upstream)
 
 - Fixed a duplicate row appearing when renaming a Function that had been cloned inside a folder (`TreeModel::removeItem()` was discarding the result of its own recursive removal). *(Fork [#62](https://github.com/mjcmatrix/qlcplus/pull/62))*
+  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2175](https://github.com/mcallegari/qlcplus/pull/2175)) — stacked on [#2174](https://github.com/mcallegari/qlcplus/pull/2174), diff will trim down once that merges
 - Fixed a Function renamed outside the Function Manager (e.g. from the Show Manager's Name field) leaving its old tree row behind, only clearable by a full project reload. *(Fork [#60](https://github.com/mjcmatrix/qlcplus/pull/60))*
+  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2174](https://github.com/mcallegari/qlcplus/pull/2174))

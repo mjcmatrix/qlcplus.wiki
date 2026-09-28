@@ -35,6 +35,7 @@ Nothing on this page has been merged upstream yet; most of it is grouped into bu
 **Snap to repeats of the same Function.** *(Fork [#55](https://github.com/mjcmatrix/qlcplus/pull/55))* Items previously never snapped to the edges of other items using the same Function (e.g. two placements of the same Scene), leaving small gaps or overlaps when lining them up by hand. They now do.
 
 **Auto-page during playback.** *(Fork [#66](https://github.com/mjcmatrix/qlcplus/pull/66))* The timeline now pages forward automatically as the playback cursor nears the right edge of the visible area, so a long Show stays in view without manual scrolling.
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2173](https://github.com/mcallegari/qlcplus/pull/2173))
 
 **Insert/remove time range.** *(Fork [#67](https://github.com/mjcmatrix/qlcplus/pull/67), [#78](https://github.com/mjcmatrix/qlcplus/pull/78))* A time range can be selected on the ruler (or from the tempo section editor), then removed from the whole Show or have empty space inserted into it. Items and tempo sections after the range move accordingly; items crossing the edges are cropped (removal) or split (insertion). Each action is a single undo step.
 
@@ -60,7 +61,9 @@ Nothing on this page has been merged upstream yet.
 - Fixed left-edge resize being refused whenever a following item sits directly after the resized one. *(Fork [#49](https://github.com/mjcmatrix/qlcplus/pull/49))*
 - Zoom is now clamped to a usable range — it used to be able to reach zero or negative, collapsing the ruler and blowing up memory use (a single zoom click could jump resident memory by ~1 GB). *(Fork [#43](https://github.com/mjcmatrix/qlcplus/pull/43))*
 - Fixed a NaN timeline header position (and the GPU-hang risk it carried) when the visible timeline area collapses to zero width. *(Fork [#40](https://github.com/mjcmatrix/qlcplus/pull/40))*
+  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2171](https://github.com/mcallegari/qlcplus/pull/2171))
 - Item preview Canvases are now bounded to the visible area instead of the whole item — on a long Show at close zoom this cut preview memory from ~1 GB to ~200 MB. *(Fork [#45](https://github.com/mjcmatrix/qlcplus/pull/45))*
+  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2172](https://github.com/mcallegari/qlcplus/pull/2172))
 - Fixed the horizontal scrollbar covering the bottom panel's Scene editor sliders, and added a scrollbar to the Scene editor's fixture consoles. *(Fork [#37](https://github.com/mjcmatrix/qlcplus/pull/37))*
 - Fixed the Function Manager autostart marker being hidden behind its own list's scrollbar. *(Fork [#47](https://github.com/mjcmatrix/qlcplus/pull/47))*
 
@@ -69,3 +72,4 @@ Nothing on this page has been merged upstream yet.
 - Fixed clicking the already-selected track (or double-clicking to rename it) leaving Delete and other shortcuts ignored until something else was clicked. *(Fork [#53](https://github.com/mjcmatrix/qlcplus/pull/53))*
 - Fixed a crash on quitting with a Show open in the Show Manager (null pointer dereference during app teardown). *(Fork [#42](https://github.com/mjcmatrix/qlcplus/pull/42))*
 - The Chaser/Sequence editor's "Run properties" drawer now defaults to expanded instead of collapsed. *(Fork [#63](https://github.com/mjcmatrix/qlcplus/pull/63))*
+  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2170](https://github.com/mcallegari/qlcplus/pull/2170))
