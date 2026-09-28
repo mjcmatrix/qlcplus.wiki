@@ -26,5 +26,9 @@
 - [Fixes and changes](Engine-and-Playback-Fixes#fixes-and-changes)
 - [App-wide UI fixes](Engine-and-Playback-Fixes#app-wide-ui-fixes)
 
+**[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)**
+- [Findings](AI-Code-Scan-Bugfixes#findings)
+- [Bundles for upstream](AI-Code-Scan-Bugfixes#bundles-for-upstream)
+
 ---
 *Experimental: [3D View → Lumens and Output trim](3D-View#new-on-the-fork-not-yet-merged-upstream)*
