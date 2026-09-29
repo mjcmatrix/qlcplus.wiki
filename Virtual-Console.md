@@ -1,0 +1,26 @@
+# Virtual Console
+
+Editing the Virtual Console: moving, cutting, copying and pasting widgets, and undoing those edits. The fixes here came from widgets going missing in regular use (a cut Solo Frame that never came back, widgets vanishing after a move or an undo). In most cases the widget wasn't actually deleted: it ended up outside its frame's visible area (frames clip their contents), on a frame page that is never shown, or somewhere the UI can't reach.
+
+## Fixes and changes
+
+Nothing on this page has been merged upstream yet.
+
+### New on the fork (not yet merged upstream)
+
+- **Widgets no longer lost by edit mode moves, cut/paste and undo.** *(Fork [#93](https://github.com/mjcmatrix/qlcplus/pull/93))* Each problem below was reproduced on unmodified upstream in a headless session before fixing, apart from the ones marked *code review*:
+  - **Undo after loading a project:** the VC pages dropped out of the widget lookup whenever a project was loaded. Undoing the deletion of a widget placed directly on a page did nothing, so the widget was gone for good, and undoing a move from a page into a frame left the widget in the frame. New widgets could also get the same ID as a page.
+  - **Undo after a move:** starting a drag saved a temporary page position into the widget and recorded it as its own undo step. One Undo of a move put the widget back in its old frame at that position, usually outside the frame, so it disappeared.
+  - **Drops outside a frame:** releasing a drag over the right panel (or anywhere no frame accepts it) left the widget detached: it disappeared or stopped scrolling with the page, then jumped to the wrong place later. It now goes back to where it was.
+  - **Undo after deleting a frame:** the frame's widgets came back twice, the copies stacked exactly on top of each other.
+  - **Pasting into multi-page frames:** a pasted widget kept the page number of the widget it was copied from, so it could land on a page that isn't showing, or doesn't exist, and was unreachable after a reload. It now goes on the page currently showing. Copying a multi-page frame also set the wrong page setting.
+  - **Crash pasting a frame into its own child:** pasting a cut frame into one of the frames inside it copied endlessly and crashed the app. That paste is now skipped, and the cut frame is kept.
+  - **Pasted and restored widgets:** they weren't placed inside their frame's contents, so on the page they didn't scroll, and inside a frame they couldn't be clicked until the page was redrawn *(code review)*. They also ignored controllers and keyboard shortcuts until the project was reloaded *(code review)*.
+  - **What a copy keeps:** keyboard shortcuts and the Solo Frame mixing settings were dropped by copy/paste, and so by cut/paste too *(code review)*.
+  - **Selection:** switching VC page kept the selection, so paste/cut/delete acted on widgets of the page just left, and after a paste or delete the UI kept showing widgets as selected *(code review)*.
+  - **Collapsed frames:** after collapsing and expanding a frame, its size no longer followed undo or property changes *(code review)*.
+
+  Redo also redoing the next step, and undone steps being replayed, were fixed separately by [#81](https://github.com/mjcmatrix/qlcplus/pull/81) (see [AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)); #93 relies on it.
+
+  Still to fix: undoing a move into a multi-page frame puts the widget on that frame's current page rather than its original one; IDs of deleted widgets are reused, so a clipboard or undo entry can refer to a different widget; each VC page switch creates new items without freeing the old ones.
+  > ➖ **Upstream:** not yet sent individually

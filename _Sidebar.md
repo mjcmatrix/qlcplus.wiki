@@ -22,13 +22,15 @@
 - [Merged upstream](Fixture-Library#merged-upstream)
 - [Reverted](Fixture-Library#reverted)
 
+**[Virtual Console](Virtual-Console)**
+- [Fixes and changes](Virtual-Console#fixes-and-changes)
+
 **[Engine and Playback Fixes](Engine-and-Playback-Fixes)**
 - [Fixes and changes](Engine-and-Playback-Fixes#fixes-and-changes)
 - [App-wide UI fixes](Engine-and-Playback-Fixes#app-wide-ui-fixes)
 
 **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)**
 - [Findings](AI-Code-Scan-Bugfixes#findings)
-- [VC edit mode](AI-Code-Scan-Bugfixes#virtual-console-edit-mode-third-pass)
 - [Bundles for upstream](AI-Code-Scan-Bugfixes#bundles-for-upstream)
 
 ---
