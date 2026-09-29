@@ -1,6 +1,6 @@
 # AI Code Scan Bugfixes
 
-Bugs found by an AI-assisted code scan of the fork on 2026-09-28, and the fix bundles raised for them. Unlike the other pages, nothing here is a new feature: these are correctness fixes, nearly all in code inherited from upstream.
+Bugs found by an AI-assisted code scan of the fork on 2026-09-28 (a third pass, on Virtual Console edit mode, followed on 2026-09-29), and the fix bundles raised for them. Unlike the other pages, nothing here is a new feature: these are correctness fixes, nearly all in code inherited from upstream.
 
 ## How the scan was done
 
@@ -59,6 +59,26 @@ Column meanings:
 | Q2 | `vcframe.cpp` | Lowering a VC Frame's pages number left widgets hidden on removed pages, still active and saved with the project | Upstream | Medium-high | Medium | App | [#88](https://github.com/mjcmatrix/qlcplus/pull/88) |
 | Q2b | `vcframe.cpp` | The frame's page selector jumped back to "Page 1" when the pages changed, while showing another page (found while testing Q2) | Upstream | High | Very low | App | [#88](https://github.com/mjcmatrix/qlcplus/pull/88) |
 
+### Virtual Console edit mode (third pass)
+
+Widgets were being lost while editing the Virtual Console: a cut solo frame never reappeared, moved widgets vanished, and undo after a move or a paste lost items. A focused scan of `qmlui/virtualconsole`, its QML and the VC undo actions found the causes below. In most cases the widget wasn't deleted, but ended up outside its frame's visible area (frames clip their contents), on a page that is never shown, or somewhere the UI can't reach.
+
+| # | Where | Bug | Origin | Confidence | Patch risk | Verified | Fork PR |
+|---|---|---|---|---|---|---|---|
+| V1 | `virtualconsole.cpp` `resetContents()` | After any project load, the VC pages were missing from the widgets map: undo couldn't restore a deleted widget placed on a page (lost for good) or move a widget back to the page, and new widgets could get a page's ID | Upstream, 2016 | High | Medium | App | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V2 | `VCWidgetItem.qml` | Starting a drag wrote page coordinates into the widget geometry, recorded for undo as its own step: one undo of a move left the widget in its frame at those coordinates, usually out of view | Upstream, 2016 | High | Medium | App | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V3 | `VCWidgetItem.qml` | Releasing a drag outside a frame (e.g. over the right panel) left the item on the page Flickable: it disappeared or stopped scrolling, then jumped into its frame at the wrong position | Upstream, 2016 | High | Medium | App | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V4 | `virtualconsole.cpp` `deleteVCWidgets()` | Deleting a frame recorded each child for undo as well as the frame, so undo duplicated the children | Upstream, 2018 | High | Low | App | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V5 | `vcwidget.cpp` / `vcframe.cpp` `copyFrom()` | A pasted widget kept the source's page number, so in a multi-page frame it landed on another (or a non-existent) page and was unreachable after reload; copying a multi-page frame set the wrong page field | Upstream, 2018 | High | Low | App | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V6 | `virtualconsole.cpp` / `vcframe.cpp` paste | Pasting a cut frame into one of its own children copied the new copies endlessly and crashed the app | Upstream, 2022 check only covered pasting into itself | High | Low | App (crash) | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V7 | `virtualconsole.cpp` `pasteFromClipboard()`, `vcframe.cpp` | Pasted, undo-restored and cloned widgets were rendered outside the frame children area: on the page they didn't scroll, in a frame they couldn't be clicked until a re-render | Upstream, 2017–2018 | High | Low | Code review | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V8 | `vcwidget.cpp`, `vcsoloframe.cpp` `copyFrom()` | Copy/paste dropped key sequences (the loop read the new widget's own empty map) and solo frame mixing settings | Upstream, 2018 | High | Very low | Code review | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V9 | `vcframe.cpp` | Pasted and undo-restored widgets ignored external controllers and keys until the project was reloaded (found while fixing V8) | Upstream | High | Low | Code review | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V10 | `virtualconsole.cpp` | Switching VC page kept the selection, so paste/cut/delete acted on widgets of the page left; after a paste or delete the UI still showed widgets as selected | Upstream | Medium-high | Low | Code review | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+| V11 | `VCFrameItem.qml` | After collapsing and expanding a frame, its size no longer followed undo or property changes | Upstream, 2016 | Medium | Very low | Code review | [#93](https://github.com/mjcmatrix/qlcplus/pull/93) |
+
+Undo/redo problems seen during this pass (a redo also redoing the next action, undone actions replayed) are findings 3 and 3b above, already fixed by [#81](https://github.com/mjcmatrix/qlcplus/pull/81). A suspected bug where a dragged frame drops onto itself did not reproduce.
+
 ### Noted but not fixed
 
 - **E7** above.
@@ -69,6 +89,10 @@ Column meanings:
 - `Scene::slotFixtureRemoved()` edits the Scene values without the lock `write()` holds.
 - `Universe::requestFaderPriority()` orders equal-priority faders inconsistently.
 - ChaserRunner's start offset uses per-step durations for the "Default" duration mode, while playback uses the Chaser's duration.
+- VC: undoing a move into a multi-page frame puts the widget on that frame's current page rather than its original one.
+- VC: IDs of deleted widgets are reused, so a clipboard or undo entry can refer to a different widget.
+- VC: each page switch creates new items for the page's widgets without freeing the previous ones.
+- VC: `deletePage()` moves the selected page back whenever the deleted page isn't the first.
 
 ## Bundles for upstream
 
@@ -85,5 +109,6 @@ Each bundle is a fork PR for review first. All are branched from `upstream/maste
 | [#86](https://github.com/mjcmatrix/qlcplus/pull/86) | `fix-universe-fixture-patching` | engine: keep universe channel setup in step with fixture patching | E3 | Changes output behaviour after moving or deleting fixtures, towards what a freshly loaded project does |
 | [#87](https://github.com/mjcmatrix/qlcplus/pull/87) | `fix-small-engine-qmlui` | engine/qmlui: fix random Chasers, Collection/EFX durations and a crash | E4, E5, E6, E10, E11, Q1 | Fork PR uses `fork/fix-small-engine-qmlui`, merged with the fork's tempo map ChaserRunner |
 | [#88](https://github.com/mjcmatrix/qlcplus/pull/88) | `fix-vcframe-page-reduction` | qmlui: don't lose VC Frame widgets when reducing the pages number | Q2, Q2b | Widgets are never deleted: the pages can't go below the highest page with widgets |
+| [#93](https://github.com/mjcmatrix/qlcplus/pull/93) | `vc-edit-mode-fixes` | qmlui: fix VC widgets lost by edit mode moves, cut/paste and undo | V1–V11 | Merges cleanly with #88. Relies on #81 for the redo fixes |
 
 > ➖ **Upstream:** none sent yet, pending review on the fork

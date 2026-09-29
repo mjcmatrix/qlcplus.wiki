@@ -28,6 +28,7 @@
 
 **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)**
 - [Findings](AI-Code-Scan-Bugfixes#findings)
+- [VC edit mode](AI-Code-Scan-Bugfixes#virtual-console-edit-mode-third-pass)
 - [Bundles for upstream](AI-Code-Scan-Bugfixes#bundles-for-upstream)
 
 ---
