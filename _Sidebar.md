@@ -10,8 +10,7 @@
 
 **[Show Tempo Sections](Show-Tempo-Sections)**
 - [The problem](Show-Tempo-Sections#the-problem)
-- [Headline features](Show-Tempo-Sections#headline-features)
-- [Minor fixes](Show-Tempo-Sections#minor-fixes-and-changes)
+- [Features](Show-Tempo-Sections#features-and-improvements)
 
 **[Function Manager](Function-Manager)**
 - [Features](Function-Manager#features-and-improvements)

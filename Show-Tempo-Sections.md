@@ -6,11 +6,9 @@ The newest and most involved feature on the fork, so testing feedback is especia
 
 A Show that plays several songs one after another, each at its own BPM, can't keep Beats-tempo Chasers in time with the music: the Show's BPM ruler and every Beats-tempo Function follow one global master BPM, with no way to say "this song is 128 BPM and its first downbeat is here." This affects band/artist playback, theatre and dance numbers, recitals and fitness classes, music-synced displays, and anywhere a Chaser needs to land on the beat of pre-known music.
 
-## Headline features
+## Features and improvements
 
 Nothing on this page has been merged upstream yet.
-
-### New on the fork (not yet merged upstream)
 
 **Tempo sections lane.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))* A lane under the ruler holds sections, each with a start, length, BPM (decimals allowed), beats-per-bar and a name — normally one per song, lined up with its audio item by hand.
 
@@ -64,12 +62,8 @@ Nothing on this page has been merged upstream yet.
 
 **Insert/remove time range interaction.** *(Fork [#67](https://github.com/mjcmatrix/qlcplus/pull/67))* Removing or inserting a time range (see [Show Manager](Show-Manager)) correctly moves, crops and splits tempo sections that fall across the edited range, re-anchoring the beat grid of whatever's left on its own downbeat.
 
-## Minor fixes and changes
+**Re-detect existing sections.** *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))* Sections already covering an audio item's start can be re-detected in place without deleting them first.
 
-Nothing on this page has been merged upstream yet.
+**More ways to open the tempo section editor.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))* The tempo section editor is reachable from the lane or by selecting a range directly in the section editor.
 
-### New on the fork (not yet merged upstream)
-
-- Tempo section editor reachable from the lane or by selecting a range directly in the section editor. *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))*
-- Sections already covering an audio item's start can be re-detected in place without deleting them first. *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))*
-- The BPM auto-detect choice (on/off) is remembered across restarts. *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))*
+**BPM auto-detect choice remembered.** *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))* The BPM auto-detect choice (on/off) is remembered across restarts.
