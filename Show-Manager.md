@@ -2,17 +2,13 @@
 
 The Show Manager timeline editor: selection, editing gestures, playback control and view persistence.
 
-## Headline features
-
 Nothing on this page has been merged upstream yet; most of it is grouped into bundles rather than being queued as individual PRs.
 
-### New on the fork (not yet merged upstream)
+## Features and improvements
 
-**Remember the open Show and zoom level.** *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36), [#42](https://github.com/mjcmatrix/qlcplus/pull/42))* The project file now stores which Show is open in the Show Manager and the timeline zoom, and restores both on load. Comes with a bugfix: the view no longer crashes when its Show is deleted by any route other than the Functions panel delete button (e.g. undoing the Show's creation).
+**Cut, copy and paste.** *(Fork [#53](https://github.com/mjcmatrix/qlcplus/pull/53))* Ctrl+X/C/V cut, copy and paste Show items, with a Cut button next to Copy. Cut items stay in place, dimmed, until the next paste moves them (undoable). Paste is now all-or-nothing: if any item would overlap or run out of tracks, nothing pastes and a dialog explains why, rather than silently dropping the ones that don't fit.
 
-**Item snapping toggle.** *(Fork [#44](https://github.com/mjcmatrix/qlcplus/pull/44))* A toolbar button turns snapping to nearby items on and off (on by default, remembered locally). Holding Ctrl suspends snapping to items and the grid for one drag or resize.
-
-**Playback shortcuts.** *(Fork [#46](https://github.com/mjcmatrix/qlcplus/pull/46))* Space plays/pauses/resumes the Show; Esc stops and rewinds it, matching the toolbar buttons — previously there was no keyboard equivalent at all.
+*How to use it:* select one or more items, then **Ctrl+C** to copy or **Ctrl+X** (or the **Cut** button) to cut — cut items stay in place but dim until the next paste. Click the timeline where the paste should land (this also moves the playback cursor) and, optionally, click a destination track, then **Ctrl+V**. The earliest copied item lands at the cursor; the topmost source track lands on the clicked track, or stays on its own track if none was clicked, and every other item keeps its relative offset. If anything would overlap or run past the last track, nothing is pasted and a dialog says which item and why. Locked items can't be cut. The pasted (or moved) items become the new selection.
 
 **Box selection.** *(Fork [#52](https://github.com/mjcmatrix/qlcplus/pull/52))* Ctrl+drag on empty timeline draws a dashed box and selects every item entirely inside it; Ctrl+Shift+drag adds to the current selection. A "Box select" button in the right panel does the same without holding Ctrl. Dragging near the timeline edges scrolls it, so a box can span more than one screen.
 
@@ -20,22 +16,9 @@ Nothing on this page has been merged upstream yet; most of it is grouped into bu
 
 ![Three stages of a box selection: drawing the box, scrolling past the timeline edge, and the resulting selection](images/box-select-comparison.png)
 
-**Cut, copy and paste.** *(Fork [#53](https://github.com/mjcmatrix/qlcplus/pull/53))* Ctrl+X/C/V cut, copy and paste Show items, with a Cut button next to Copy. Cut items stay in place, dimmed, until the next paste moves them (undoable). Paste is now all-or-nothing: if any item would overlap or run out of tracks, nothing pastes and a dialog explains why, rather than silently dropping the ones that don't fit.
-
-*How to use it:* select one or more items, then **Ctrl+C** to copy or **Ctrl+X** (or the **Cut** button) to cut — cut items stay in place but dim until the next paste. Click the timeline where the paste should land (this also moves the playback cursor) and, optionally, click a destination track, then **Ctrl+V**. The earliest copied item lands at the cursor; the topmost source track lands on the clicked track, or stays on its own track if none was clicked, and every other item keeps its relative offset. If anything would overlap or run past the last track, nothing is pasted and a dialog says which item and why. Locked items can't be cut. The pasted (or moved) items become the new selection.
-
-**Group moves with axis lock.** *(Fork [#50](https://github.com/mjcmatrix/qlcplus/pull/50))* Dragging a selected item moves the whole selection (locked items excepted), snapping vertically to tracks. Holding Shift locks the drag to one axis — vertical changes track only, horizontal changes time only. Also fixes very thin items (narrower than their own resize handles) being unselectable.
+**Group moves with axis lock.** *(Fork [#50](https://github.com/mjcmatrix/qlcplus/pull/50))* Dragging a selected item moves the whole selection (locked items excepted), snapping vertically to tracks. Holding Shift locks the drag to one axis — vertical changes track only, horizontal changes time only.
 
 *How to use it:* select several items (Ctrl+click, box select or Ctrl+A), then drag any one of them — the whole selection follows, snapping onto whichever track row the pointer is over so the drop target is always visible; locked items in the selection stay where they are. Press and hold **Shift** partway through the drag to lock it to whichever axis it was already moving along: a vertical lock changes track only and keeps every start time exact, a horizontal lock changes time only and keeps every item on its own track. Releasing Shift frees the drag again.
-
-**Waveform drawn behind labels.** *(Fork [#48](https://github.com/mjcmatrix/qlcplus/pull/48))* The audio waveform used to paint over the Function name and position/duration text on audio items, hiding them; it's now drawn behind the labels.
-
-![Item label before and after: the waveform used to overwrite it](images/waveform-comparison.png)
-
-**Snap to repeats of the same Function.** *(Fork [#55](https://github.com/mjcmatrix/qlcplus/pull/55))* Items previously never snapped to the edges of other items using the same Function (e.g. two placements of the same Scene), leaving small gaps or overlaps when lining them up by hand. They now do.
-
-**Auto-page during playback.** *(Fork [#66](https://github.com/mjcmatrix/qlcplus/pull/66))* The timeline now pages forward automatically as the playback cursor nears the right edge of the visible area, so a long Show stays in view without manual scrolling.
-> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2173](https://github.com/mcallegari/qlcplus/pull/2173))
 
 **Insert/remove time range.** *(Fork [#67](https://github.com/mjcmatrix/qlcplus/pull/67), [#78](https://github.com/mjcmatrix/qlcplus/pull/78))* A time range can be selected on the ruler (or from the tempo section editor), then removed from the whole Show or have empty space inserted into it. Items and tempo sections after the range move accordingly; items crossing the edges are cropped (removal) or split (insertion). Each action is a single undo step.
 
@@ -49,27 +32,40 @@ Both insert and remove stay blocked while the Show is running *or* merely paused
 
 **Split and join Show items.** *(Fork [#71](https://github.com/mjcmatrix/qlcplus/pull/71))* Split cuts every selected item in two at the cursor position, both halves referencing the original Function. Join merges two or more selected, adjacent items referencing the same Function back into one. Both validate the whole selection up front and abort with an explanation rather than partially applying.
 
-## Minor fixes and changes
+**Auto-page during playback.** *(Fork [#66](https://github.com/mjcmatrix/qlcplus/pull/66))* The timeline now pages forward automatically as the playback cursor nears the right edge of the visible area, so a long Show stays in view without manual scrolling.
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2173](https://github.com/mcallegari/qlcplus/pull/2173))
 
-Nothing on this page has been merged upstream yet.
+**Playback shortcuts.** *(Fork [#46](https://github.com/mjcmatrix/qlcplus/pull/46))* Space plays/pauses/resumes the Show; Esc stops and rewinds it, matching the toolbar buttons — previously there was no keyboard equivalent at all.
 
-### New on the fork (not yet merged upstream)
+**Remember the open Show and zoom level.** *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36), [#42](https://github.com/mjcmatrix/qlcplus/pull/42))* The project file now stores which Show is open in the Show Manager and the timeline zoom, and restores both on load.
 
-- Fixed dragging an item until it snaps against its neighbour, then dropping it, being rejected as an overlap — items that only touch are now accepted. *(Fork [#38](https://github.com/mjcmatrix/qlcplus/pull/38))*
-- Fixed snap edges being computed at the wrong position for items whose tempo type (time/beats) differs from the Show's timeline division. *(Fork [#38](https://github.com/mjcmatrix/qlcplus/pull/38))*
-- Fixed beat-tempo items dragged against a neighbour on a time ruler landing one unit short due to intermediate rounding. *(Fork [#39](https://github.com/mjcmatrix/qlcplus/pull/39))*
-- Fixed left-edge resize being refused whenever a following item sits directly after the resized one. *(Fork [#49](https://github.com/mjcmatrix/qlcplus/pull/49))*
-- Zoom is now clamped to a usable range — it used to be able to reach zero or negative, collapsing the ruler and blowing up memory use (a single zoom click could jump resident memory by ~1 GB). *(Fork [#43](https://github.com/mjcmatrix/qlcplus/pull/43))*
+**Item snapping toggle.** *(Fork [#44](https://github.com/mjcmatrix/qlcplus/pull/44))* A toolbar button turns snapping to nearby items on and off (on by default, remembered locally). Holding Ctrl suspends snapping to items and the grid for one drag or resize.
+
+**Select all on a track.** *(Fork [#50](https://github.com/mjcmatrix/qlcplus/pull/50))* Ctrl+A now selects every item on the selected track.
+
+**Run properties expanded by default.** *(Fork [#63](https://github.com/mjcmatrix/qlcplus/pull/63))* The Chaser/Sequence editor's "Run properties" drawer now defaults to expanded instead of collapsed.
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2170](https://github.com/mcallegari/qlcplus/pull/2170))
+
+## Bug fixes
+
+- Fixed a crash on quitting with a Show open in the Show Manager (null pointer dereference during app teardown). *(Fork [#42](https://github.com/mjcmatrix/qlcplus/pull/42))*
+- Fixed a crash when the Show open in the Show Manager is deleted by any route other than the Functions panel delete button (e.g. undoing the Show's creation). *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36), [#42](https://github.com/mjcmatrix/qlcplus/pull/42))*
 - Fixed a NaN timeline header position (and the GPU-hang risk it carried) when the visible timeline area collapses to zero width. *(Fork [#40](https://github.com/mjcmatrix/qlcplus/pull/40))*
   > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2171](https://github.com/mcallegari/qlcplus/pull/2171))
+- Zoom is now clamped to a usable range — it used to be able to reach zero or negative, collapsing the ruler and blowing up memory use (a single zoom click could jump resident memory by ~1 GB). *(Fork [#43](https://github.com/mjcmatrix/qlcplus/pull/43))*
 - Item preview Canvases are now bounded to the visible area instead of the whole item — on a long Show at close zoom this cut preview memory from ~1 GB to ~200 MB. *(Fork [#45](https://github.com/mjcmatrix/qlcplus/pull/45))*
   > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2172](https://github.com/mcallegari/qlcplus/pull/2172))
+- Fixed dragging an item until it snaps against its neighbour, then dropping it, being rejected as an overlap — items that only touch are now accepted. *(Fork [#38](https://github.com/mjcmatrix/qlcplus/pull/38))*
+- Fixed left-edge resize being refused whenever a following item sits directly after the resized one. *(Fork [#49](https://github.com/mjcmatrix/qlcplus/pull/49))*
+- Fixed snap edges being computed at the wrong position for items whose tempo type (time/beats) differs from the Show's timeline division. *(Fork [#38](https://github.com/mjcmatrix/qlcplus/pull/38))*
+- Fixed beat-tempo items dragged against a neighbour on a time ruler landing one unit short due to intermediate rounding. *(Fork [#39](https://github.com/mjcmatrix/qlcplus/pull/39))*
+- Items now snap to the edges of other items using the same Function (e.g. two placements of the same Scene); they never used to, leaving small gaps or overlaps when lining them up by hand. *(Fork [#55](https://github.com/mjcmatrix/qlcplus/pull/55))*
+- Fixed very thin items (narrower than their own resize handles) being unselectable. *(Fork [#50](https://github.com/mjcmatrix/qlcplus/pull/50))*
+- Fixed clicking the already-selected track (or double-clicking to rename it) leaving Delete and other shortcuts ignored until something else was clicked. *(Fork [#53](https://github.com/mjcmatrix/qlcplus/pull/53))*
+- The audio waveform no longer paints over the Function name and position/duration text on audio items; it's now drawn behind the labels. *(Fork [#48](https://github.com/mjcmatrix/qlcplus/pull/48))*
+
+  ![Item label before and after: the waveform used to overwrite it](images/waveform-comparison.png)
 - Fixed the horizontal scrollbar covering the bottom panel's Scene editor sliders, and added a scrollbar to the Scene editor's fixture consoles. *(Fork [#37](https://github.com/mjcmatrix/qlcplus/pull/37))*
 - Fixed the Function Manager autostart marker being hidden behind its own list's scrollbar. *(Fork [#47](https://github.com/mjcmatrix/qlcplus/pull/47))*
 
   ![Autostart marker before and after: hidden behind the scrollbar, then clear of it](images/autostart-marker-comparison.png)
-- Ctrl+A now selects every item on the selected track. *(Fork [#50](https://github.com/mjcmatrix/qlcplus/pull/50))*
-- Fixed clicking the already-selected track (or double-clicking to rename it) leaving Delete and other shortcuts ignored until something else was clicked. *(Fork [#53](https://github.com/mjcmatrix/qlcplus/pull/53))*
-- Fixed a crash on quitting with a Show open in the Show Manager (null pointer dereference during app teardown). *(Fork [#42](https://github.com/mjcmatrix/qlcplus/pull/42))*
-- The Chaser/Sequence editor's "Run properties" drawer now defaults to expanded instead of collapsed. *(Fork [#63](https://github.com/mjcmatrix/qlcplus/pull/63))*
-  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2170](https://github.com/mcallegari/qlcplus/pull/2170))

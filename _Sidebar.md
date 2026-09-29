@@ -1,13 +1,12 @@
 **[Home](Home)**
 
 **[3D View](3D-View)**
-- [Merged upstream](3D-View#merged-upstream)
-- [New on the fork](3D-View#new-on-the-fork-not-yet-merged-upstream)
-- [Minor fixes](3D-View#minor-fixes-and-changes)
+- [Features](3D-View#features-and-improvements)
+- [Bug fixes](3D-View#bug-fixes)
 
 **[Show Manager](Show-Manager)**
-- [New on the fork](Show-Manager#new-on-the-fork-not-yet-merged-upstream)
-- [Minor fixes](Show-Manager#minor-fixes-and-changes)
+- [Features](Show-Manager#features-and-improvements)
+- [Bug fixes](Show-Manager#bug-fixes)
 
 **[Show Tempo Sections](Show-Tempo-Sections)**
 - [The problem](Show-Tempo-Sections#the-problem)
@@ -15,15 +14,21 @@
 - [Minor fixes](Show-Tempo-Sections#minor-fixes-and-changes)
 
 **[Function Manager](Function-Manager)**
+- [Features](Function-Manager#features-and-improvements)
+- [Bug fixes](Function-Manager#bug-fixes)
 
 **[UI Settings](UI-Settings)**
+- [Features](UI-Settings#features-and-improvements)
+- [Bug fixes](UI-Settings#bug-fixes)
 
 **[Fixture Library](Fixture-Library)**
-- [Merged upstream](Fixture-Library#merged-upstream)
+- [Features](Fixture-Library#features-and-improvements)
+- [Bug fixes](Fixture-Library#bug-fixes)
 - [Reverted](Fixture-Library#reverted)
 
 **[Virtual Console](Virtual-Console)**
-- [Fixes and changes](Virtual-Console#fixes-and-changes)
+- [Features](Virtual-Console#features-and-improvements)
+- [Bug fixes](Virtual-Console#bug-fixes)
 
 **[Engine and Playback Fixes](Engine-and-Playback-Fixes)**
 - [Fixes and changes](Engine-and-Playback-Fixes#fixes-and-changes)
@@ -34,4 +39,4 @@
 - [Bundles for upstream](AI-Code-Scan-Bugfixes#bundles-for-upstream)
 
 ---
-*Experimental: [3D View → Lumens and Output trim](3D-View#new-on-the-fork-not-yet-merged-upstream)*
+*Experimental: [3D View → Lumens and Output trim](3D-View#features-and-improvements)*
