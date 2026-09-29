@@ -1,12 +1,22 @@
 # Virtual Console
 
-Editing the Virtual Console: moving, cutting, copying and pasting widgets, and undoing those edits. The fixes here came from widgets going missing in regular use (a cut Solo Frame that never came back, widgets vanishing after a move or an undo). In most cases the widget wasn't actually deleted: it ended up outside its frame's visible area (frames clip their contents), on a frame page that is never shown, or somewhere the UI can't reach.
+Setting up and editing the Virtual Console: choosing what a widget controls, and moving, cutting, copying and pasting widgets and undoing those edits. The edit mode fixes came from widgets going missing in regular use (a cut Solo Frame that never came back, widgets vanishing after a move or an undo). In most cases the widget wasn't actually deleted: it ended up outside its frame's visible area (frames clip their contents), on a frame page that is never shown, or somewhere the UI can't reach.
 
 ## Fixes and changes
 
 Nothing on this page has been merged upstream yet.
 
 ### New on the fork (not yet merged upstream)
+
+- **Channel selection panel for Level mode Sliders.** *(Fork [#94](https://github.com/mjcmatrix/qlcplus/pull/94))* Picking the channels a Slider controls used to open the Fixtures page tree: every fixture of the show collapsed, no view of what the Slider already controls, and no way to remove a channel without finding it again in the tree. The ☰ button next to *Channels* now opens a dedicated panel:
+  - **Controlled channels** at the top: fixture, channel and DMX address, with a remove button per row and a "remove all". The list grows with its content up to half of the panel.
+  - **Add channels** below: a search field matching fixture and channel names, type filters (All / Dimmer / Colour / Position / Beam), "Add all" for everything currently listed, and "Apply to fixtures of the same type" as before.
+  - **Fixture ticks show partial selections:** a tick when all of the fixture's listed channels are selected, a dash when only some are (clicking it selects the rest), empty when none are. An "n sel." count on each fixture includes channels hidden by the filters.
+  - **Expand all / Collapse all** buttons. While searching, fixtures with a matching channel name open automatically and close again when the search no longer matches them, unless you opened them yourself.
+  - The *Channels* field on the properties page shows the channel's name when there is only one, otherwise "N selected".
+
+  ![VC Slider channel selection panel](images/vcslider-channel-panel.png)
+  > ➖ **Upstream:** not yet sent individually
 
 - **Widgets no longer lost by edit mode moves, cut/paste and undo.** *(Fork [#93](https://github.com/mjcmatrix/qlcplus/pull/93))* Each problem below was reproduced on unmodified upstream in a headless session before fixing, apart from the ones marked *code review*:
   - **Undo after loading a project:** the VC pages dropped out of the widget lookup whenever a project was loaded. Undoing the deletion of a widget placed directly on a page did nothing, so the widget was gone for good, and undoing a move from a page into a frame left the widget in the frame. New widgets could also get the same ID as a page.
