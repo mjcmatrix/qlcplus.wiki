@@ -6,6 +6,12 @@ Nothing on this page has been merged upstream yet; most of it is grouped into bu
 
 ## Features and improvements
 
+**Show selector in the toolbar.** *(Fork [#98](https://github.com/mjcmatrix/qlcplus/pull/98))* The toolbar's "Name" text box becomes a combined drop-down and name editor. The drop-down lists every Show in the workspace and opens the one picked, so switching between Shows no longer means going back to the Function Manager; typing in the same field still renames the Show being edited.
+
+*How to use it:* click the arrow at the right of the **Show** box to drop down the list of Shows, sorted by name, with the one currently open highlighted — click any entry to open it. To rename the open Show, click into the text part of the box and type; the new name is applied when you press **Return** or click away, as a single undo step. With no Show open the box is empty but the drop-down still works, so it doubles as the quickest way to open one.
+
+![The Show box in the Show Manager toolbar, with its drop-down open listing the Shows in the workspace](images/show-selector.png)
+
 **Cut, copy and paste.** *(Fork [#53](https://github.com/mjcmatrix/qlcplus/pull/53))* Ctrl+X/C/V cut, copy and paste Show items, with a Cut button next to Copy. Cut items stay in place, dimmed, until the next paste moves them (undoable). Paste is now all-or-nothing: if any item would overlap or run out of tracks, nothing pastes and a dialog explains why, rather than silently dropping the ones that don't fit.
 
 *How to use it:* select one or more items, then **Ctrl+C** to copy or **Ctrl+X** (or the **Cut** button) to cut — cut items stay in place but dim until the next paste. Click the timeline where the paste should land (this also moves the playback cursor) and, optionally, click a destination track, then **Ctrl+V**. The earliest copied item lands at the cursor; the topmost source track lands on the clicked track, or stays on its own track if none was clicked, and every other item keeps its relative offset. If anything would overlap or run past the last track, nothing is pasted and a dialog says which item and why. Locked items can't be cut. The pasted (or moved) items become the new selection.

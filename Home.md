@@ -13,7 +13,7 @@ Some new or experimental changes are incubated and tested here before being prop
 These new features and changes are not yet upstream:
 
 * **[3D View](3D-View)** — photometric (Lumens) rendering, soft beam edges driven by the focus channel, light from pixel bars, a stage curtain mesh, custom item and stage colours, bulb colour temperature
-* **[Show Manager](Show-Manager)** — box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and zoom
+* **[Show Manager](Show-Manager)** — Show selector in the toolbar, box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and zoom
 * **[Show Tempo Sections](Show-Tempo-Sections)** — per-song BPM sections for beat-synced Chasers across a Show, a Chaser tempo converter, and BPM auto-detection from the audio
 * **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies
 * **[UI Settings](UI-Settings)** — automatic saving, and load/save profiles for sharing a UI setup between machines
