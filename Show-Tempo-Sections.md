@@ -26,7 +26,7 @@ Nothing on this page has been merged upstream yet.
 
 **Items converted to milliseconds, once.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))* A Show gets a saved flag the first time it gets a tempo section; its Beats-tempo items are converted to milliseconds at that point (nothing moves on screen) and never converted back. The ruler stays purely a display choice — switching between Time and BPM markers never moves or converts anything.
 
-**Chaser tempo converter.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56), [#59](https://github.com/mjcmatrix/qlcplus/pull/59), [#61](https://github.com/mjcmatrix/qlcplus/pull/61))* Turns Time-tempo Chasers into Beats-tempo (and back) at a section's BPM, with a full step-by-step preview and one undo. Can convert in place or as a clone; can now also convert Chasers reached through Collections (copying the Collection chain rather than mutating a shared Collection), across a selection, the whole Show, or all Shows at once, and skips Chasers already at the target tempo.
+**Chaser tempo converter.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56), [#59](https://github.com/mjcmatrix/qlcplus/pull/59), [#61](https://github.com/mjcmatrix/qlcplus/pull/61))* Turns Time-tempo Chasers (and EFX) into Beats-tempo (and back) at a section's BPM, with a full step-by-step preview and one undo. Can convert in place or as a clone; can now also convert Chasers reached through Collections (copying the Collection chain rather than mutating a shared Collection), across a selection, the whole Show, or all Shows at once, and skips Chasers already at the target tempo.
 
 *How to use it:*
 1. Open the converter from the Show Manager toolbar (enabled once the selection includes at least one Chaser) or from the button next to the tempo type selector in the Chaser editor itself — both open the same dialog.
@@ -37,6 +37,12 @@ Nothing on this page has been merged upstream yet.
 6. Apply — the whole thing, including any repointed items, is one undo step.
 
 *Note:* if a target Chaser is linked to a Virtual Console Speed Dial, the dialog warns — a Speed Dial writes its time straight into the Function's fade/duration fields without checking tempo type, so it would write beats where it means milliseconds once the Chaser converts.
+
+**EFX follow tempo sections.** *(Fork [#92](https://github.com/mjcmatrix/qlcplus/pull/92), builds on [#89](https://github.com/mjcmatrix/qlcplus/pull/89))* A Beats-tempo EFX started by a Show steps on the active section's beat grid, the same as Beats-tempo Chasers, and follows sections edited while the Show plays without a jump. An EFX started between beats locks onto the grid by briefly speeding up or slowing down (0.5x to 1.5x) rather than jumping. The tempo converter below now converts EFX (loop duration and fade in) as well as Chasers.
+
+**Show master tempo.** *(Fork [#92](https://github.com/mjcmatrix/qlcplus/pull/92))* A per-Show option, off by default and toggled in the tempo lane. While a Show with it on is playing or paused, it sets the global BPM and beats from its sections, so Beats-tempo Functions started elsewhere (e.g. from a Virtual Console button) stay in time with the Show's music. It never overrides an external beat source. If several Shows have it on, the one started last is followed, and the other takes over again when that one stops.
+
+*How to use it:* tick the master tempo toggle in the Show's tempo lane, then play the Show. Beats-tempo Functions started from anywhere now follow the section the Show is in.
 
 **BPM auto-detect from audio (experimental).** *(Fork [#57](https://github.com/mjcmatrix/qlcplus/pull/57))* When adding tempo sections from selected audio items, BPM can now be detected automatically from the audio rather than defaulting to 120. Multiple items are analysed in the background; results are listed for review (with ½/×2 corrections for octave errors) before anything is added. Reuses the existing beat-tracking engine code — no new dependency. Marked experimental: accuracy is best on steady, clearly percussive tracks; a wandering or beat-light song may need manual correction.
 
