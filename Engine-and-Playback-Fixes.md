@@ -20,6 +20,8 @@ Nothing in this section has been merged upstream yet.
   > ➖ **Upstream:** not yet sent individually
 - **Channel modifiers no longer lost on load/save.** *(Fork [#9](https://github.com/mjcmatrix/qlcplus/pull/9))* A `<Modifier>` element whose template wasn't found in the modifiers cache used to be silently discarded on load, and `saveXML()` then permanently deleted it from the project file on the next save — with a real runtime consequence: a Forced-HTP shutter channel relying on an `Always Full` modifier would go dark once its modifier was gone. The modifier name is now stored and round-tripped even when the template can't be resolved.
   > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2121](https://github.com/mcallegari/qlcplus/pull/2121))
+- **No more thread warnings when audio waveforms are drawn.** *(Fork [#101](https://github.com/mjcmatrix/qlcplus/pull/101))* Opening a project with Audio items in a Show, or dragging the window onto another monitor, printed a `QObject: Cannot create children for a parent that is in a different thread` warning for every waveform. The audio plugin cache gave its temporary plugin loaders itself as parent, but it lives in the main thread while the Show Manager waveforms and BPM auto-detection open audio files from background threads. The parent did nothing, so it's gone; behaviour is otherwise unchanged. The waveform part also affects upstream.
+  > ➖ **Upstream:** not yet sent individually
 
 ## App-wide UI fixes
 
