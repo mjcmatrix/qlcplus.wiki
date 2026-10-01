@@ -16,6 +16,10 @@
 - [Features](Function-Manager#features-and-improvements)
 - [Bug fixes](Function-Manager#bug-fixes)
 
+**[Input/Output](Input-Output)**
+- [Features](Input-Output#features-and-improvements)
+- [Bug fixes](Input-Output#bug-fixes)
+
 **[UI Settings](UI-Settings)**
 - [Features](UI-Settings#features-and-improvements)
 - [Bug fixes](UI-Settings#bug-fixes)

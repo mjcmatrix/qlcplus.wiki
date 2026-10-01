@@ -16,6 +16,7 @@ These new features and changes are not yet upstream:
 * **[Show Manager](Show-Manager)** — Show selector in the toolbar, mouse wheel zoom, box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and zoom
 * **[Show Tempo Sections](Show-Tempo-Sections)** — per-song BPM sections for beat-synced Chasers across a Show, a Chaser tempo converter, and BPM auto-detection from the audio
 * **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies
+* **[Input/Output](Input-Output)** — a configure button on every input and output patch, opening just that plugin's settings
 * **[UI Settings](UI-Settings)** — automatic saving, and load/save profiles for sharing a UI setup between machines
 * **[Virtual Console](Virtual-Console)** — a channel selection panel for Level mode Sliders, with search, type filters and a list of the channels already controlled
 
@@ -24,6 +25,7 @@ A few of the 3D View items *have* made it upstream — LED Bar (Beams) beam rend
 ### Key fixes in this fork
 
 * **[Engine and Playback Fixes](Engine-and-Playback-Fixes)** — paused faders that never finished fading out, a VC Adjust slider stopping a just-restarted Function, a Show's clock starting before its audio was audible, channel modifiers quietly deleted from the project file, plus app-wide UI fixes (mouse wheel changing combo box values, a crash opening one Function editor over another)
+* **[Input/Output](Input-Output#bug-fixes)** — the app appearing to hang after configuring a universe's outputs when two different plugins were patched to it
 * **[Show Manager](Show-Manager#bug-fixes)** — a crash on quitting with a Show open, runaway zoom and timeline memory use, items refusing to sit back to back, snap edges misplaced on mixed tempo types
 * **[3D View](3D-View#bug-fixes)** — incorrect lighting angles from an unnormalised G-buffer normal, render quality changes not taking effect until the view was re-entered, the camera off-centring behind the settings panel
 * **[Function Manager](Function-Manager#bug-fixes)** — tree corruption when cloning the same Function twice, duplicate rows after a rename, new items landing at the root instead of inside the selection
