@@ -34,3 +34,5 @@ Nothing on this page has been merged upstream yet.
 
   Still to fix: undoing a move into a multi-page frame puts the widget on that frame's current page rather than its original one; IDs of deleted widgets are reused, so a clipboard or undo entry can refer to a different widget; each VC page switch creates new items without freeing the old ones.
   > ➖ **Upstream:** not yet sent individually
+- **Fixed a hang loading a Virtual Console with no pages.** *(Fork [#103](https://github.com/mjcmatrix/qlcplus/pull/103))* Opening a project whose Virtual Console has no pages at all (no `<Frame>` in the file) left QLC+ at 100% CPU with a blank window. QLC+ always saves at least one page itself, so this only hits projects written by hand or by other tools, but it failed silently instead of with an error. Such a project now opens with one empty page.
+  > ➖ **Upstream:** not yet sent individually

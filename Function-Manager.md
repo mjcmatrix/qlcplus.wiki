@@ -2,7 +2,7 @@
 
 The Functions tree: cloning, renaming, selection and organisation.
 
-Nothing on this page has been merged upstream yet.
+Entries marked ✅ have been merged upstream; the rest are still only on the fork.
 
 ## Features and improvements
 
@@ -19,8 +19,8 @@ Nothing on this page has been merged upstream yet.
 
 - Fixed tree corruption when cloning the same Function twice — two identically-named clones broke tree lookups that matched by label instead of identity. *(Fork [#68](https://github.com/mjcmatrix/qlcplus/pull/68))*
 - Fixed a Function renamed outside the Function Manager (e.g. from the Show Manager's Name field) leaving its old tree row behind, only clearable by a full project reload. *(Fork [#60](https://github.com/mjcmatrix/qlcplus/pull/60))*
-  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2174](https://github.com/mcallegari/qlcplus/pull/2174))
+  > ✅ **Upstream:** merged ([mcallegari/qlcplus#2174](https://github.com/mcallegari/qlcplus/pull/2174))
 - Fixed a duplicate row appearing when renaming a Function that had been cloned inside a folder (`TreeModel::removeItem()` was discarding the result of its own recursive removal). *(Fork [#62](https://github.com/mjcmatrix/qlcplus/pull/62))*
-  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2175](https://github.com/mcallegari/qlcplus/pull/2175)) — stacked on [#2174](https://github.com/mcallegari/qlcplus/pull/2174), diff will trim down once that merges
+  > ✅ **Upstream:** merged ([mcallegari/qlcplus#2175](https://github.com/mcallegari/qlcplus/pull/2175))
 - Fixed new items/folders always being created at the tree root instead of inside the current selection. *(Fork [#68](https://github.com/mjcmatrix/qlcplus/pull/68))*
 - Fixed `TreeModel::addItem()` returning the containing folder's item instead of the newly added leaf for nested items. *(Fork [#68](https://github.com/mjcmatrix/qlcplus/pull/68))*

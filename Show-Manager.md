@@ -2,7 +2,7 @@
 
 The Show Manager timeline editor: selection, editing gestures, playback control and view persistence.
 
-Nothing on this page has been merged upstream yet; most of it is grouped into bundles rather than being queued as individual PRs.
+Entries marked ✅ have been merged upstream; the rest are still only on the fork, mostly grouped into bundles rather than being queued as individual PRs.
 
 ## Features and improvements
 
@@ -47,29 +47,32 @@ Both insert and remove stay blocked while the Show is running *or* merely paused
 **Split and join Show items.** *(Fork [#71](https://github.com/mjcmatrix/qlcplus/pull/71))* Split cuts every selected item in two at the cursor position, both halves referencing the original Function. Join merges two or more selected, adjacent items referencing the same Function back into one. Both validate the whole selection up front and abort with an explanation rather than partially applying.
 
 **Auto-page during playback.** *(Fork [#66](https://github.com/mjcmatrix/qlcplus/pull/66))* The timeline now pages forward automatically as the playback cursor nears the right edge of the visible area, so a long Show stays in view without manual scrolling.
-> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2173](https://github.com/mcallegari/qlcplus/pull/2173))
+> ✅ **Upstream:** merged ([mcallegari/qlcplus#2173](https://github.com/mcallegari/qlcplus/pull/2173))
 
 **Playback shortcuts.** *(Fork [#46](https://github.com/mjcmatrix/qlcplus/pull/46))* Space plays/pauses/resumes the Show; Esc stops and rewinds it, matching the toolbar buttons — previously there was no keyboard equivalent at all.
 
-**Remember the open Show and zoom level.** *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36), [#42](https://github.com/mjcmatrix/qlcplus/pull/42))* The project file now stores which Show is open in the Show Manager and the timeline zoom, and restores both on load.
+**Remember the open Show and each Show's zoom level.** *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36), [#102](https://github.com/mjcmatrix/qlcplus/pull/102))* The project file stores which Show is open in the Show Manager and restores it on load. Each Show also keeps its own timeline zoom, both while the app runs and in the project file, so switching to another Show with the toolbar selector and back finds the first one as it was left. A Show that has never been zoomed opens at the default for its time division.
+
+*How to use it:* nothing to set up. Zoom a Show however you like (the **+**/**−** buttons or the mouse wheel), switch to another Show, and its zoom is restored when you come back to it, including after saving and reopening the project. Changing a Show's time division between Time and BPM resets its zoom to the new division's default, because the zoom value means something different in each. Projects saved by older builds open with their saved zoom on the Show that was open and the default on the others, and older builds still read the open Show and its zoom from projects saved by this one.
+
+> 🔧 **Follow-up fix:** quitting with a Show open crashed during app teardown, on a path the view persistence introduced. *(Fork [#42](https://github.com/mjcmatrix/qlcplus/pull/42))*
 
 **Item snapping toggle.** *(Fork [#44](https://github.com/mjcmatrix/qlcplus/pull/44))* A toolbar button turns snapping to nearby items on and off (on by default, remembered locally). Holding Ctrl suspends snapping to items and the grid for one drag or resize.
 
 **Select all on a track.** *(Fork [#50](https://github.com/mjcmatrix/qlcplus/pull/50))* Ctrl+A now selects every item on the selected track.
 
 **Run properties expanded by default.** *(Fork [#63](https://github.com/mjcmatrix/qlcplus/pull/63))* The Chaser/Sequence editor's "Run properties" drawer now defaults to expanded instead of collapsed.
-> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2170](https://github.com/mcallegari/qlcplus/pull/2170))
+> ❌ **Upstream:** sent as [mcallegari/qlcplus#2170](https://github.com/mcallegari/qlcplus/pull/2170), closed without merging — upstream prefers the drawer collapsed so it doesn't take space from the step list; fork-only
 
 ## Bug fixes
 
-- Fixed a crash on quitting with a Show open in the Show Manager (null pointer dereference during app teardown). *(Fork [#42](https://github.com/mjcmatrix/qlcplus/pull/42))*
-- Fixed a crash when the Show open in the Show Manager is deleted by any route other than the Functions panel delete button (e.g. undoing the Show's creation). *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36), [#42](https://github.com/mjcmatrix/qlcplus/pull/42))*
+- Fixed a crash when the Show open in the Show Manager is deleted by any route other than the Functions panel delete button (e.g. undoing the Show's creation). *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36))*
 - Fixed a NaN timeline header position (and the GPU-hang risk it carried) when the visible timeline area collapses to zero width. *(Fork [#40](https://github.com/mjcmatrix/qlcplus/pull/40))*
-  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2171](https://github.com/mcallegari/qlcplus/pull/2171))
+  > ✅ **Upstream:** merged ([mcallegari/qlcplus#2171](https://github.com/mcallegari/qlcplus/pull/2171))
 - Fixed the zoom buttons working backwards on a beat based Show: zoom in squeezed the timeline and zoom out spread it out. On a time ruler the time scale divides the tick size, but on a beat ruler the tick size follows it, so the two need opposite steps. *(Fork [#99](https://github.com/mjcmatrix/qlcplus/pull/99))*
 - Zoom is now clamped to a usable range — it used to be able to reach zero or negative, collapsing the ruler and blowing up memory use (a single zoom click could jump resident memory by ~1 GB). *(Fork [#43](https://github.com/mjcmatrix/qlcplus/pull/43))*
 - Item preview Canvases are now bounded to the visible area instead of the whole item — on a long Show at close zoom this cut preview memory from ~1 GB to ~200 MB. *(Fork [#45](https://github.com/mjcmatrix/qlcplus/pull/45))*
-  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2172](https://github.com/mcallegari/qlcplus/pull/2172))
+  > ✅ **Upstream:** merged ([mcallegari/qlcplus#2172](https://github.com/mcallegari/qlcplus/pull/2172))
 - Fixed dragging an item until it snaps against its neighbour, then dropping it, being rejected as an overlap — items that only touch are now accepted. *(Fork [#38](https://github.com/mjcmatrix/qlcplus/pull/38))*
 - Fixed left-edge resize being refused whenever a following item sits directly after the resized one. *(Fork [#49](https://github.com/mjcmatrix/qlcplus/pull/49))*
 - Fixed snap edges being computed at the wrong position for items whose tempo type (time/beats) differs from the Show's timeline division. *(Fork [#38](https://github.com/mjcmatrix/qlcplus/pull/38))*

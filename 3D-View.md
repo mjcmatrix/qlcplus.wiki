@@ -47,6 +47,8 @@ Entries marked ✅ have been merged upstream; the rest are still only on the for
 
 ![A soft-edged pool and wash on the stage curtain mesh, focus channel driving the penumbra](images/beam-edge-softness.png)
 
+> 🔧 **Follow-up fix:** a merge of this and the pixel bar lighting ([#27](https://github.com/mjcmatrix/qlcplus/pull/27)) declared `beamEdgeSoftness` twice, which broke shader compilation; the duplicate is gone. *(Fork [#30](https://github.com/mjcmatrix/qlcplus/pull/30))*
+>
 > ➖ **Upstream:** not yet sent individually
 
 **LED Bar (Pixels) lights the scene.** *(Fork [#27](https://github.com/mjcmatrix/qlcplus/pull/27))* Pixel bars used to contribute only a bloom halo around their own housing and cast no light on anything; they now light the surfaces they're aimed at, with their own LED array visibly lit, a soft wash-style edge, and their emitter count bounded by grouping cells into light zones so a 300+ cell bar doesn't cost one shadow pass per cell. This also removed the need for the earlier workaround of retyping some LED Bar (Pixels) fixtures as LED Bar (Beams) just to get light out of them — see [Fixture Library](Fixture-Library#reverted). Documented in fork docs [mjcmatrix/qlcplus-docs#4](https://github.com/mjcmatrix/qlcplus-docs/pull/4).
@@ -103,10 +105,9 @@ Nothing to configure — it applies wherever a fixture definition declares a col
 - **Multi-head RGBW colour compositing.** *(Fork [#64](https://github.com/mjcmatrix/qlcplus/pull/64))* A single-mesh fixture (e.g. a moving head with several independently addressable RGBW zones under one lens) used to show only the last head's colour in the 3D view, with the others silently dropped. The heads are now composited into one intensity-weighted colour.
   > ➖ **Upstream:** fork-only, not sent
 - **3D view/custom items selection sync and property fixes.** *(Fork [#18](https://github.com/mjcmatrix/qlcplus/pull/18), [#25](https://github.com/mjcmatrix/qlcplus/pull/25), [#26](https://github.com/mjcmatrix/qlcplus/pull/26), [#33](https://github.com/mjcmatrix/qlcplus/pull/33), [#35](https://github.com/mjcmatrix/qlcplus/pull/35))* A bundle of related fixes: the 3D view selection and the custom items list now stay in sync; Position/Rotation/Scale fields no longer show stale values after a shrinking multi-selection or an undo/redo; mixed fixture + custom item selections move relatively instead of all teleporting to one typed value; plain clicks behave consistently; a selected fixture is now highlighted in the Fixtures panel as soon as it opens.
-  > 🔀 **Upstream:** mixed — [#2127](https://github.com/mcallegari/qlcplus/pull/2127) open, [#2130](https://github.com/mcallegari/qlcplus/pull/2130) ❌ closed, superseded by later work, [#2131](https://github.com/mcallegari/qlcplus/pull/2131) open
+  > 🔀 **Upstream:** mixed — [#2127](https://github.com/mcallegari/qlcplus/pull/2127) open, [#2130](https://github.com/mcallegari/qlcplus/pull/2130) ❌ closed, superseded by later work, [#2131](https://github.com/mcallegari/qlcplus/pull/2131) ❌ closed, superseded by an upstream commit
 - Fixed the 3D view rendering underneath the settings panel, off-centring the camera on a partly hidden area. *(Fork [#33](https://github.com/mjcmatrix/qlcplus/pull/33))*
 - Rebuild the 3D view frame graph when the render quality changes, so switching quality takes effect immediately instead of only on next view entry. *(Fork [#29](https://github.com/mjcmatrix/qlcplus/pull/29))*
-  > 🕓 **Upstream:** open, not yet merged ([#2132](https://github.com/mcallegari/qlcplus/pull/2132))
+  > ✅ **Upstream:** merged ([#2132](https://github.com/mcallegari/qlcplus/pull/2132))
 - The "Show FPS" setting now survives switching away from the 3D view and back, instead of resetting every time. *(Fork [#1](https://github.com/mjcmatrix/qlcplus/pull/1))*
   > ✅ **Upstream:** merged ([#2114](https://github.com/mcallegari/qlcplus/pull/2114))
-- Merge fix: removed a duplicated `beamEdgeSoftness` declaration that broke shader compilation after two branches both added it. *(Fork [#30](https://github.com/mjcmatrix/qlcplus/pull/30))*

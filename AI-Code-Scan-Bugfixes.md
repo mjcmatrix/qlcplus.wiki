@@ -76,7 +76,7 @@ Each bundle is a fork PR for review first. All are branched from `upstream/maste
 
 | Fork PR | Upstream branch | Title | Fixes | Notes |
 |---|---|---|---|---|
-| [#80](https://github.com/mjcmatrix/qlcplus/pull/80) | `fix-functiontree-name-clash` | qmlui: fix Function Manager tree when folder and Function share a name | 1, 2, 7, 8, A | One-line conflict with open [mcallegari/qlcplus#2175](https://github.com/mcallegari/qlcplus/pull/2175) (both add `return` on the same line). Fork PR uses `fork/fix-functiontree-name-clash`, adapted to the fork's Function Manager |
+| [#80](https://github.com/mjcmatrix/qlcplus/pull/80) | `fix-functiontree-name-clash` | qmlui: fix Function Manager tree when folder and Function share a name | 1, 2, 7, 8, A | One-line conflict with [mcallegari/qlcplus#2175](https://github.com/mcallegari/qlcplus/pull/2175), now merged upstream, (both add `return` on the same line). Fork PR uses `fork/fix-functiontree-name-clash`, adapted to the fork's Function Manager |
 | [#81](https://github.com/mjcmatrix/qlcplus/pull/81) | `fix-tardis-history` | qmlui: fix Tardis undo/redo history handling | 3, 3b, 4 | |
 | [#82](https://github.com/mjcmatrix/qlcplus/pull/82) | `fix-cuelist-prev-when-stopped` | qmlui: fix Cue List previous/next step when not playing | 5 | |
 | [#83](https://github.com/mjcmatrix/qlcplus/pull/83) | `fix-qmlui-value-bounds` | qmlui: fix 2D fixture distribution, Simple Desk sign extension and ListModel bounds | 6, 9, 10, B | |
