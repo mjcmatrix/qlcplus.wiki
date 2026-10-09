@@ -12,7 +12,7 @@ Some new or experimental changes are incubated and tested here before being prop
 
 These new features and changes are not yet upstream:
 
-* **[3D View](3D-View)** — much cheaper rendering (redraws only on change), photometric (Lumens) rendering, soft beam edges driven by the focus channel, light from pixel bars, a stage curtain mesh, custom item and stage colours, bulb colour temperature
+* **[3D View](3D-View)** — much cheaper rendering (redraws only on change), a responsive UI while a busy 3D view is open (experimental), photometric (Lumens) rendering, soft beam edges driven by the focus channel, light from pixel bars, a stage curtain mesh, custom item and stage colours, bulb colour temperature
 * **[Show Manager](Show-Manager)** — Show selector in the toolbar, mouse wheel zoom, box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and per-Show zoom
 * **[Show Tempo Sections](Show-Tempo-Sections)** — per-song BPM sections for beat-synced Chasers across a Show, a Chaser tempo converter, and BPM auto-detection from the audio
 * **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies
@@ -37,5 +37,7 @@ A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Man
 
 * **3D View → Lumens (Rendering setting).** Renders the 3D view photometrically — each fixture scaled by its real light output and falling off with distance — instead of every fixture emitting the same flat light. Off by default; existing projects are unaffected. See [3D View](3D-View).
 * **3D View → Output trim (per fixture).** A manual 0–400% correction on top of Lumens, for fixtures whose datasheet output doesn't match how bright they look in the room. Only appears when Lumens is on. Still an open PR on the fork, not yet merged. See [3D View](3D-View).
+
+* **3D View → Frame pacing.** Keeps the UI responsive while a busy 3D view is open by limiting how often the 3D scene changes to what the GPU can draw without stalling the UI. On by default; `QLCPLUS_3D_PACER=0` turns it off. Still an open PR on the fork, not yet merged. See [3D View](3D-View).
 
 Everything else here is in daily production use, not flagged experimental.
