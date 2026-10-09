@@ -24,7 +24,7 @@ A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Man
 
 ### Key fixes in this fork
 
-* **[Engine and Playback Fixes](Engine-and-Playback-Fixes)** — paused faders that never finished fading out or were left stuck by a paused Chaser, a one-tick flash of the next step at the end of Chaser items, a VC Adjust slider stopping a just-restarted Function, a Show's clock starting before its audio was audible, channel modifiers quietly deleted from the project file, plus app-wide UI fixes (mouse wheel changing combo box values, a crash opening one Function editor over another)
+* **[Engine and Playback Fixes](Engine-and-Playback-Fixes)** — DMX output delayed by a busy UI (e.g. a heavy 3D view), paused faders that never finished fading out or were left stuck by a paused Chaser, a one-tick flash of the next step at the end of Chaser items, a VC Adjust slider stopping a just-restarted Function, a Show's clock starting before its audio was audible, channel modifiers quietly deleted from the project file, plus app-wide UI fixes (mouse wheel changing combo box values, a crash opening one Function editor over another)
 * **[Input/Output](Input-Output#bug-fixes)** — the app appearing to hang after configuring a universe's outputs when two different plugins were patched to it
 * **[Show Manager](Show-Manager#bug-fixes)** — a crash when the open Show was deleted by Undo, runaway zoom and timeline memory use, items refusing to sit back to back, snap edges misplaced on mixed tempo types
 * **[3D View](3D-View#bug-fixes)** — incorrect lighting angles from an unnormalised G-buffer normal, render quality changes not taking effect until the view was re-entered, the camera off-centring behind the settings panel
@@ -38,6 +38,6 @@ A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Man
 * **3D View → Lumens (Rendering setting).** Renders the 3D view photometrically — each fixture scaled by its real light output and falling off with distance — instead of every fixture emitting the same flat light. Off by default; existing projects are unaffected. See [3D View](3D-View).
 * **3D View → Output trim (per fixture).** A manual 0–400% correction on top of Lumens, for fixtures whose datasheet output doesn't match how bright they look in the room. Only appears when Lumens is on. Still an open PR on the fork, not yet merged. See [3D View](3D-View).
 
-* **3D View → Frame pacing.** Keeps the UI responsive while a busy 3D view is open by limiting how often the 3D scene changes to what the GPU can draw without stalling the UI. On by default; `QLCPLUS_3D_PACER=0` turns it off. Still an open PR on the fork, not yet merged. See [3D View](3D-View).
+* **3D View → Frame pacing.** Keeps the UI responsive while a busy 3D view is open by limiting how often the 3D scene changes to what the GPU can draw without stalling the UI. On by default; `QLCPLUS_3D_PACER=0` turns it off. Merged on the fork, still being tested on a real rig. See [3D View](3D-View).
 
 Everything else here is in daily production use, not flagged experimental.

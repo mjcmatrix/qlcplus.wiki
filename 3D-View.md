@@ -20,7 +20,7 @@ Nothing to configure. Half-float targets hold world positions to about 1.6 cm at
 
 On by default; nothing to configure. For testing, two environment variables: `QLCPLUS_3D_PACER=0` turns pacing off (the previous behaviour), and `QLCPLUS_3D_PACER_SHARE` (0.05–1.0, default 0.5) sets how much of the UI thread's time the 3D view may take. `QT_LOGGING_RULES="qlcplus.view3d.pacer.debug=true"` prints the frame rate, 3D updates and UI-blocked percentage once a second.
 
-*Known limits:* Qt 3D always draws three frames after any change, so on a slow GPU the 3D view can drop to a few updates per second during a busy show. Separately, under heavy 3D load DMX output timing still jitters, with or without pacing: a 500 ms tempo-section step varied by about ±25 ms (worst ~90 ms) in testing, though the average stayed exact. Use a separate machine for the 3D view when timing matters.
+*Known limits:* Qt 3D always draws three frames after any change, so on a slow GPU the 3D view can drop to a few updates per second during a busy show. Under heavy 3D load DMX output timing used to jitter as well, with or without pacing: a 500 ms tempo-section step varied by about ±25 ms (worst ~90 ms). That was an engine fault, not the 3D view: see the output timing fix on [Engine and Playback Fixes](Engine-and-Playback-Fixes) (Fork [#111](https://github.com/mjcmatrix/qlcplus/pull/111)).
 
 > ➖ **Upstream:** not yet sent; builds on [mcallegari/qlcplus#2161](https://github.com/mcallegari/qlcplus/pull/2161)
 
