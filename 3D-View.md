@@ -2,9 +2,9 @@
 
 Rendering, lighting realism, custom scene items and selection handling for the 3D View.
 
-*Below, left to right: stock QLC+'s 3D view of the venue this fork is tested against, before the fork's changes; the fork's 3D view of the same scene, with Lumens on, Fixture light at 100%, Beam edge softness at 100% and Ambient light down at 2%; and a photo of the real thing. The fork's view is several settings working together, not any one of them in isolation; see each feature's own entry below for what it does on its own. (Rendered before the Lumens corrections further down, which changed the overall exposure.)*
+*Below, left to right: mainline QLC+'s 3D view of the venue this fork is tested against, with the stage curtain PR but before the rendering improvements; the fork's 3D view of the same scene, with Lumens on, Fixture light at 100%, Beam edge softness at 100% and Ambient light down at 2%; and a photo of the real thing. The fork's view is several settings working together, not any one of them in isolation; see each feature's own entry below for what it does on its own. (Rendered before the Lumens corrections further down, which changed the overall exposure.)*
 
-![Stock QLC+'s 3D view of a real venue, the fork's view of the same scene, and a photo of the real thing](images/3dview-overview-comparison.png)
+![Mainline QLC+'s 3D view of a real venue, the fork's view of the same scene, and a photo of the real thing](images/3dview-overview-comparison.png)
 
 Entries marked ✅ have been merged upstream; the rest are still only on the fork.
 
