@@ -12,7 +12,7 @@ Nothing on this page has been merged upstream yet.
 
 **Tempo sections lane.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))* A lane under the ruler holds sections, each with a start, length, BPM (decimals allowed), beats-per-bar and a name — normally one per song, lined up with its audio item by hand.
 
-![Two tempo sections on the lane, each named and showing its own BPM and bar numbers](images/tempo-lane.png)
+![Two tempo sections on the lane, each named and showing its own BPM and bar numbers, above the songs and the Chasers that follow them](images/tempo-lane-clip.png)
 
 *How to use it:*
 1. Click the drum-icon toolbar button to show the tempo lane under the ruler (a Show that already has sections shows it automatically).
@@ -37,6 +37,8 @@ Nothing on this page has been merged upstream yet.
 4. Choose **in place** (changes the Chaser itself, everywhere it's used — the dialog lists those uses first) or **as a clone** (creates a new "Name (beats)" Chaser and repoints only the chosen Show items to it).
 5. If the selection spans songs at different tempos, choose **one Beats Chaser per tempo** (each song keeps its original feel) or **one Beats Chaser for all** at a single chosen BPM.
 6. Apply — the whole thing, including any repointed items, is one undo step.
+
+![The Convert tempo dialog previewing a Time Chaser converted to Beats at the 128 BPM section under its item: 500 ms steps become 1 beat](images/tempo-converter-clip.png)
 
 *Note:* if a target Chaser is linked to a Virtual Console Speed Dial, the dialog warns — a Speed Dial writes its time straight into the Function's fade/duration fields without checking tempo type, so it would write beats where it means milliseconds once the Chaser converts.
 
