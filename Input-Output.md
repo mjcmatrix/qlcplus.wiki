@@ -2,7 +2,7 @@
 
 The Input/Output view: patching plugins to universes and configuring them.
 
-Nothing on this page has been merged upstream yet.
+Entries marked ✅ have been merged upstream; the rest are still only on the fork.
 
 ## Features and improvements
 
@@ -17,7 +17,7 @@ Nothing on this page has been merged upstream yet.
 **Replace mode for universe passthrough.** *(Fork [#104](https://github.com/mjcmatrix/qlcplus/pull/104))* Passthrough merges a universe's input with what QLC+ generates itself, highest value wins (HTP), on every channel. An input value could therefore never go below the universe's own value, and a universe with fixtures always has some, if only the channel defaults (Pan/Tilt often sit at 128). A second QLC+ mirroring a main one over Art-Net, say just to show its 3D preview, couldn't follow it: Pan sent at 40 came out at 128 and the beams pointed the wrong way. A universe can now be switched to **Replace (input only)**, where it outputs its input values and ignores everything generated internally. **Merge (HTP)** stays the default, so existing projects behave as before. The output, the 2D/3D previews and the DMX dump all follow the chosen mode, and the mode is saved with the project.
 
 *How to use it:* in **Input/Output**, enable passthrough on the universe as before. A lock button then appears in the top right corner of the universe box: click it to switch that universe to Replace, and again to go back to Merge. In the QLC+ 4 interface, pick the mode from the combo box next to the **Passthrough** checkbox. As with the passthrough toggle itself, changing the mode doesn't mark the project as modified, so save it to keep the change.
-> ➖ **Upstream:** not yet sent individually
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2215](https://github.com/mcallegari/qlcplus/pull/2215))
 
 ## Bug fixes
 
