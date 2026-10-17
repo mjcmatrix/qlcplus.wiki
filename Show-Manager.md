@@ -4,6 +4,8 @@ The Show Manager timeline editor: selection, editing gestures, playback control 
 
 Entries marked ✅ have been merged upstream; the rest are still only on the fork, mostly grouped into bundles rather than being queued as individual PRs.
 
+> 🕓 **Upstream:** the editing features below (snapping fixes, snap toggle, playback keys, group moves, box selection, cut/copy/paste and boundary resize) are open together in [mcallegari/qlcplus#2216](https://github.com/mcallegari/qlcplus/pull/2216) (fork [#117](https://github.com/mjcmatrix/qlcplus/pull/117)). The Split/Join, insert/remove range, selector and zoom features are not yet sent.
+
 ## Features and improvements
 
 **Show selector in the toolbar.** *(Fork [#98](https://github.com/mjcmatrix/qlcplus/pull/98))* The toolbar's "Name" text box becomes a combined drop-down and name editor. The drop-down lists every Show in the workspace and opens the one picked, so switching between Shows no longer means going back to the Function Manager; typing in the same field still renames the Show being edited.
@@ -47,6 +49,11 @@ Entries marked ✅ have been merged upstream; the rest are still only on the for
 - **Shift-click.** Shift-click anywhere on the ruler and whichever edge is nearer to the click jumps to it, leaving the other where it is. Repeated Shift-clicks on the same side keep moving that same edge.
 
 Both insert and remove stay blocked while the Show is running *or* merely paused, since a paused Show's items still hold live runtime state.
+
+**Snap a resized edge while dragging.** *(Fork [#120](https://github.com/mjcmatrix/qlcplus/pull/120))* A resized Show item edge now snaps to the grid during the drag, for single edges and for the shared boundary of two touching items, rather than only on drop (single edges) or never (paired boundaries). Ctrl still suspends snapping.
+> 🕓 **Upstream:** open, not yet merged, as part of [mcallegari/qlcplus#2216](https://github.com/mcallegari/qlcplus/pull/2216)
+
+**Fork icon for Split.** *(Fork [#121](https://github.com/mjcmatrix/qlcplus/pull/121))* The Show item and tempo section Split buttons use a fork icon instead of the scissors, which the Cut button already uses.
 
 **Split and join Show items.** *(Fork [#71](https://github.com/mjcmatrix/qlcplus/pull/71))* Split cuts every selected item in two at the cursor position, both halves referencing the original Function. Join merges two or more selected, adjacent items referencing the same Function back into one. Both validate the whole selection up front and abort with an explanation rather than partially applying.
 

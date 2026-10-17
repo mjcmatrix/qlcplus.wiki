@@ -8,7 +8,7 @@ A Show that plays several songs one after another, each at its own BPM, can't ke
 
 ## Features and improvements
 
-Nothing on this page has been merged upstream yet.
+Nothing on this page has been merged upstream yet. The whole feature is open upstream as [mcallegari/qlcplus#2218](https://github.com/mcallegari/qlcplus/pull/2218) (fork [#119](https://github.com/mjcmatrix/qlcplus/pull/119)), which depends on the Show Manager editing PR [#2216](https://github.com/mcallegari/qlcplus/pull/2216) and the Beats tempo EFX PR [#2217](https://github.com/mcallegari/qlcplus/pull/2217).
 
 **Tempo sections lane.** *(Fork [#56](https://github.com/mjcmatrix/qlcplus/pull/56))* A lane under the ruler holds sections, each with a start, length, BPM (decimals allowed), beats-per-bar and a name — normally one per song, lined up with its audio item by hand.
 

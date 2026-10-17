@@ -20,6 +20,8 @@ These new features and changes are not yet upstream:
 * **[UI Settings](UI-Settings)** — automatic saving, and load/save profiles for sharing a UI setup between machines
 * **[Virtual Console](Virtual-Console)** — a channel selection panel for Level mode Sliders, with search, type filters and a list of the channels already controlled
 
+The Show Manager editing features, Beats tempo EFX and Show tempo sections are open upstream as three dependent PRs ([#2216](https://github.com/mcallegari/qlcplus/pull/2216), [#2217](https://github.com/mcallegari/qlcplus/pull/2217), [#2218](https://github.com/mcallegari/qlcplus/pull/2218)).
+
 A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the audio waveform thread warning, and two code-scan crash fixes, among others. Each page marks which.
 
 ### Key fixes in this fork
