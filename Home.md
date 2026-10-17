@@ -4,7 +4,7 @@ Welcome to the __qlcplus :star: matrix fork__ :sparkles: wiki
 
 This wiki describes what's been built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 — a browsable summary of the fork's scope, so it's clear what's here and how it differs from upstream.
 
-Everything below is running in regular use on real shows/rehearsals. Most changes are also queued as individual pull requests, or as grouped "bundles", against upstream — each page lists **features and improvements** first and **bug fixes** second, most significant first, with the upstream PR and its state **(at the time of the last update: 2026-10-08)** noted under the entries sent upstream. Entries without an upstream note are still only on the fork.
+Everything below is running in regular use on real shows/rehearsals. Most changes are also queued as individual pull requests, or as grouped "bundles", against upstream — each page lists **features and improvements** first and **bug fixes** second, most significant first, with the upstream PR and its state **(at the time of the last update: 2026-10-17)** noted under the entries sent upstream. Entries without an upstream note are still only on the fork.
 
 Some new or experimental changes are incubated and tested here before being proposed.
 
@@ -15,12 +15,12 @@ These new features and changes are not yet upstream:
 * **[3D View](3D-View)** — much cheaper rendering (redraws only on change), a responsive UI while a busy 3D view is open (experimental), photometric (Lumens) rendering, soft beam edges driven by the focus channel, light from pixel bars, a stage curtain mesh, custom item and stage colours, bulb colour temperature
 * **[Show Manager](Show-Manager)** — Show selector in the toolbar, mouse wheel zoom, box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and per-Show zoom
 * **[Show Tempo Sections](Show-Tempo-Sections)** — per-song BPM sections for beat-synced Chasers across a Show, a Chaser tempo converter, and BPM auto-detection from the audio
-* **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies
+* **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies, Shift+click range selection, and a touch multiple selection mode shared by all the lists
 * **[Input/Output](Input-Output)** — a configure button on every input and output patch, opening just that plugin's settings, and a Replace mode for universe passthrough so a mirroring QLC+ can follow its input exactly
 * **[UI Settings](UI-Settings)** — automatic saving, and load/save profiles for sharing a UI setup between machines
 * **[Virtual Console](Virtual-Console)** — a channel selection panel for Level mode Sliders, with search, type filters and a list of the channels already controlled
 
-A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, among others. Each page marks which.
+A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the audio waveform thread warning, and two code-scan crash fixes, among others. Each page marks which.
 
 ### Key fixes in this fork
 
@@ -28,10 +28,10 @@ A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Man
 * **[Input/Output](Input-Output#bug-fixes)** — the app appearing to hang after configuring a universe's outputs when two different plugins were patched to it
 * **[Show Manager](Show-Manager#bug-fixes)** — a crash when the open Show was deleted by Undo, runaway zoom and timeline memory use, items refusing to sit back to back, snap edges misplaced on mixed tempo types
 * **[3D View](3D-View#bug-fixes)** — incorrect lighting angles from an unnormalised G-buffer normal, render quality changes not taking effect until the view was re-entered, the camera off-centring behind the settings panel
-* **[Function Manager](Function-Manager#bug-fixes)** — tree corruption when cloning the same Function twice, duplicate rows after a rename, new items landing at the root instead of inside the selection
+* **[Function Manager](Function-Manager#bug-fixes)** — tree corruption when cloning the same Function twice, duplicate rows after a rename, new items landing at the root instead of inside the selection, folders vanishing or duplicating after moves and deletes, Ctrl+click unable to deselect, the drawer toggle disagreeing with the drawer
 * **[Virtual Console](Virtual-Console#bug-fixes)** — widgets lost in edit mode: a crash pasting a frame into its own child, vanishing after a move and its undo, cut/paste onto hidden frame pages, undo after a project load unable to restore page-level widgets, a hang loading a Virtual Console with no pages
 * **[Fixture Library](Fixture-Library#bug-fixes)** — the fixture name painting over its own icon (new and corrected fixture definitions are on the same page)
-* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles ready to go upstream
+* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles — most now sent upstream, two of the fixes already merged
 
 ### Experimental features
 

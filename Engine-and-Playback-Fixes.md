@@ -4,7 +4,7 @@ Under-the-hood playback correctness fixes, plus app-wide UI fixes that don't bel
 
 ## Fixes and changes
 
-Nothing in this section has been merged upstream yet.
+Entries marked ✅ have been merged upstream; the rest are still only on the fork.
 
 ### New on the fork (not yet merged upstream)
 
@@ -17,7 +17,7 @@ Nothing in this section has been merged upstream yet.
 - **Paused faders now complete their fade-out.** *(Fork [#69](https://github.com/mjcmatrix/qlcplus/pull/69))* A fader paused mid-Scene (e.g. by pausing a Show) that was then told to fade out — by stopping the paused Show, or restarting it from a new cursor position — never advanced, because pausing and fading-out were independent flags and nothing cleared the pause. The stuck fader held its last value on the DMX output indefinitely, until the whole project was reloaded. Fixed by having fade-out clear the pause flag, matching how Chasers already handle this for their own steps.
   > 🔧 **Related fix:** a paused Chaser also pauses the faders of its previous step's Scene, which may still be fading out, and those could be left paused for good. No Function owned them any more, so neither stopping the Show nor "Stop all functions" cleared them, and a dim colour stayed on the output until QLC+ was restarted. The Chaser now records exactly which faders it paused and always releases them when it stops, even if their Scene was deleted during the pause, and it no longer advances a step on the tick it pauses. Builds on the fix above. *(Fork [#105](https://github.com/mjcmatrix/qlcplus/pull/105))*
   >
-  > ➖ **Upstream:** not yet sent individually
+  > ✅ **Upstream:** the fade-out fix merged ([mcallegari/qlcplus#2205](https://github.com/mcallegari/qlcplus/pull/2205)); the related fix for faders left paused by a Chaser is still only on the fork
 - **VC Adjust slider no longer stops a just-restarted Function.** *(Fork [#70](https://github.com/mjcmatrix/qlcplus/pull/70))* An Adjust-mode slider reflecting a Function's stop (e.g. from the fader fix above, or any stop/restart in quick succession) could queue a 0-adjustment that landed *after* the Function had already been restarted, stopping it again. The slider now ignores a stale stop notification if the Function has since restarted, and shows a stop without queuing a 0 write when nothing needs to receive it.
   > ➖ **Upstream:** not yet sent individually
 - **Show audio start held until actually heard.** *(Fork [#72](https://github.com/mjcmatrix/qlcplus/pull/72))* A Show's timeline used to start counting the instant an Audio item was told to start, while a suspended audio device can take hundreds of milliseconds to actually begin playing — so every light cue ran early against the music for the rest of that playback. The Show now holds its clock (up to ~300–400 ms, with a 2 s safety timeout) until the audio device reports it has actually started playing, on both a cold start and a resume from pause. Backends that can't report playback position (ALSA, PortAudio, CoreAudio, WaveOut) are unaffected and behave as before.
@@ -25,11 +25,11 @@ Nothing in this section has been merged upstream yet.
   >
   > ➖ **Upstream:** not yet sent individually
 - **Chaser steps started part way in no longer run a tick ahead.** *(Fork [#108](https://github.com/mjcmatrix/qlcplus/pull/108))* A Show starts a Chaser part way into its first step whenever the item begins between two engine ticks, which is very common for items placed in ms. That step was counted one tick ahead, so with an item as long as its steps the Chaser started its next step for a single tick just before the Show stopped it, a visible flash at the end of the item. The step is now counted from the next tick like any other. Steps set directly, such as a Cue List jump, likewise now last their full duration instead of one tick less.
-  > ➖ **Upstream:** not yet sent individually; a branch based on `upstream/master` is ready
+  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2207](https://github.com/mcallegari/qlcplus/pull/2207))
 - **Channel modifiers no longer lost on load/save.** *(Fork [#9](https://github.com/mjcmatrix/qlcplus/pull/9))* A `<Modifier>` element whose template wasn't found in the modifiers cache used to be silently discarded on load, and `saveXML()` then permanently deleted it from the project file on the next save — with a real runtime consequence: a Forced-HTP shutter channel relying on an `Always Full` modifier would go dark once its modifier was gone. The modifier name is now stored and round-tripped even when the template can't be resolved.
   > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2121](https://github.com/mcallegari/qlcplus/pull/2121))
 - **No more thread warnings when audio waveforms are drawn.** *(Fork [#101](https://github.com/mjcmatrix/qlcplus/pull/101))* Opening a project with Audio items in a Show, or dragging the window onto another monitor, printed a `QObject: Cannot create children for a parent that is in a different thread` warning for every waveform. The audio plugin cache gave its temporary plugin loaders itself as parent, but it lives in the main thread while the Show Manager waveforms and BPM auto-detection open audio files from background threads. The parent did nothing, so it's gone; behaviour is otherwise unchanged. The waveform part also affects upstream.
-  > ➖ **Upstream:** not yet sent individually
+  > ✅ **Upstream:** merged ([mcallegari/qlcplus#2206](https://github.com/mcallegari/qlcplus/pull/2206))
 
 ## App-wide UI fixes
 
