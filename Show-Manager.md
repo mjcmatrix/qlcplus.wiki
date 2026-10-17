@@ -63,6 +63,8 @@ Both insert and remove stay blocked while the Show is running *or* merely paused
 
 **Item snapping toggle.** *(Fork [#44](https://github.com/mjcmatrix/qlcplus/pull/44))* A toolbar button turns snapping to nearby items on and off (on by default, remembered locally). Holding Ctrl suspends snapping to items and the grid for one drag or resize.
 
+![The existing Snap to grid button and the new Snap to items button, side by side in the Show Manager toolbar](images/snap-buttons-clip.png)
+
 **Select all on a track.** *(Fork [#50](https://github.com/mjcmatrix/qlcplus/pull/50))* Ctrl+A now selects every item on the selected track.
 
 **Run properties expanded by default.** *(Fork [#63](https://github.com/mjcmatrix/qlcplus/pull/63))* The Chaser/Sequence editor's "Run properties" drawer now defaults to expanded instead of collapsed.
