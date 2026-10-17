@@ -36,6 +36,8 @@ Entries marked ✅ have been merged upstream; the rest are still only on the for
 
 *How to use it:* for an ordinary trim, grab the **outer** half of a handle — only that item resizes, and you can still pull two items apart. To move the shared boundary instead, grab the **inner** half (the side facing the neighbour) of either handle at the boundary, or select both items first and drag the boundary from anywhere on the handle. The neighbour stops at its minimum width, so nothing inverts and the combined span never changes. Grid snapping is skipped for a paired drag, because both edges have to land on the same value.
 
+![Hovering the seam between two touching items lights up both handles; dragging it grows one item and shrinks the other](images/boundary-resize-clip.png)
+
 **Insert/remove time range.** *(Fork [#67](https://github.com/mjcmatrix/qlcplus/pull/67), [#78](https://github.com/mjcmatrix/qlcplus/pull/78))* A time range can be selected on the ruler (or from the tempo section editor), then removed from the whole Show or have empty space inserted into it. Items and tempo sections after the range move accordingly; items crossing the edges are cropped (removal) or split (insertion). Each action is a single undo step.
 
 *How to use it:* drag on the ruler to select a range, then use the insert or remove button on the toolbar. Three shortcuts save re-dragging the range every time you want to adjust it:
