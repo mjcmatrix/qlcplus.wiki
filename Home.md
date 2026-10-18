@@ -4,7 +4,7 @@ Welcome to the __qlcplus :star: matrix fork__ :sparkles: wiki
 
 This wiki describes what's been built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 — a browsable summary of the fork's scope, so it's clear what's here and how it differs from upstream.
 
-Everything below is running in regular use on real shows/rehearsals. Most changes are also queued as individual pull requests, or as grouped "bundles", against upstream — each page lists **features and improvements** first and **bug fixes** second, most significant first, with the upstream PR and its state **(at the time of the last update: 2026-10-17)** noted under the entries sent upstream. Entries without an upstream note are still only on the fork.
+Everything below is running in regular use on real shows/rehearsals. Most changes are also queued as individual pull requests, or as grouped "bundles", against upstream — each page lists **features and improvements** first and **bug fixes** second, most significant first, with the upstream PR and its state **(at the time of the last update: 2026-10-18)** noted under the entries sent upstream. Entries without an upstream note are still only on the fork.
 
 Some new or experimental changes are incubated and tested here before being proposed.
 
@@ -21,6 +21,8 @@ These new features and changes are not yet upstream:
 * **[Virtual Console](Virtual-Console)** — a channel selection panel for Level mode Sliders, with search, type filters and a list of the channels already controlled
 
 The Show Manager editing features, Beats tempo EFX and Show tempo sections are open upstream as three dependent PRs ([#2216](https://github.com/mcallegari/qlcplus/pull/2216), [#2217](https://github.com/mcallegari/qlcplus/pull/2217), [#2218](https://github.com/mcallegari/qlcplus/pull/2218)).
+
+The Virtual Console and undo/redo fixes are open upstream in [#2212](https://github.com/mcallegari/qlcplus/pull/2212). At the maintainer's request, the undo/redo history, no-pages hang and Cue List fixes were split out of it as [#2221](https://github.com/mcallegari/qlcplus/pull/2221), [#2222](https://github.com/mcallegari/qlcplus/pull/2222) and [#2223](https://github.com/mcallegari/qlcplus/pull/2223); the VC key sequence copy fix ([#2224](https://github.com/mcallegari/qlcplus/pull/2224)) was closed because the maintainer fixed it upstream the same day.
 
 A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the audio waveform thread warning, and two code-scan crash fixes, among others. Each page marks which.
 

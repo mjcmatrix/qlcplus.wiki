@@ -2,7 +2,7 @@
 
 Setting up and editing the Virtual Console: choosing what a widget controls, and moving, cutting, copying and pasting widgets and undoing those edits. The edit mode fixes came from widgets going missing in regular use (a cut Solo Frame that never came back, widgets vanishing after a move or an undo). In most cases the widget wasn't actually deleted: it ended up outside its frame's visible area (frames clip their contents), on a frame page that is never shown, or somewhere the UI can't reach.
 
-Nothing on this page has been merged upstream yet.
+Nothing on this page has been merged upstream yet. One part of the edit mode fixes, copying a widget's keyboard shortcuts, was fixed upstream by the maintainer in [13b2ce2](https://github.com/mcallegari/qlcplus/commit/13b2ce27443d28418028ebe4aa16e972d4302e02).
 
 ## Features and improvements
 
@@ -27,12 +27,15 @@ Nothing on this page has been merged upstream yet.
   - **Selection:** switching VC page kept the selection, so paste/cut/delete acted on widgets of the page just left, and after a paste or delete the UI kept showing widgets as selected *(code review)*.
   - **Undo after deleting a frame:** the frame's widgets came back twice, the copies stacked exactly on top of each other.
   - **Pasted and restored widgets:** they weren't placed inside their frame's contents, so on the page they didn't scroll, and inside a frame they couldn't be clicked until the page was redrawn *(code review)*. They also ignored controllers and keyboard shortcuts until the project was reloaded *(code review)*.
-  - **What a copy keeps:** keyboard shortcuts and the Solo Frame mixing settings were dropped by copy/paste, and so by cut/paste too *(code review)*.
+  - **What a copy keeps:** keyboard shortcuts and the Solo Frame mixing settings were dropped by copy/paste, and so by cut/paste too *(code review)*. The keyboard shortcuts part is now also fixed upstream ([13b2ce2](https://github.com/mcallegari/qlcplus/commit/13b2ce27443d28418028ebe4aa16e972d4302e02)).
   - **Collapsed frames:** after collapsing and expanding a frame, its size no longer followed undo or property changes *(code review)*.
 
   Redo also redoing the next step, and undone steps being replayed, were fixed separately by [#81](https://github.com/mjcmatrix/qlcplus/pull/81) (see [AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)); #93 relies on it.
 
   Still to fix: undoing a move into a multi-page frame puts the widget on that frame's current page rather than its original one; IDs of deleted widgets are reused, so a clipboard or undo entry can refer to a different widget; each VC page switch creates new items without freeing the old ones.
-  > ➖ **Upstream:** not yet sent individually
+
+  > 🔧 **Follow-up fix:** keeping the pages in the widget lookup gave them IDs 0, 1, … so loading a project renumbered the widgets saved with those IDs (found in the upstream review). Pages now stay out of the lookup and take their IDs from the top of the range. *(Fork [#129](https://github.com/mjcmatrix/qlcplus/pull/129), open; until it merges the fork's `master` still has this regression)*
+  >
+  > 🕓 **Upstream:** open, not yet merged, in [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212), reworked after the maintainer's review with the follow-up fix above. The key sequence copy fix was split out as [mcallegari/qlcplus#2224](https://github.com/mcallegari/qlcplus/pull/2224), then closed: the maintainer fixed it in [13b2ce2](https://github.com/mcallegari/qlcplus/commit/13b2ce27443d28418028ebe4aa16e972d4302e02)
 - **Fixed a hang loading a Virtual Console with no pages.** *(Fork [#103](https://github.com/mjcmatrix/qlcplus/pull/103))* Opening a project whose Virtual Console has no pages at all (no `<Frame>` in the file) left QLC+ at 100% CPU with a blank window. QLC+ always saves at least one page itself, so this only hits projects written by hand or by other tools, but it failed silently instead of with an error. Such a project now opens with one empty page.
-  > ➖ **Upstream:** not yet sent individually
+  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2222](https://github.com/mcallegari/qlcplus/pull/2222), split out of [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212))
