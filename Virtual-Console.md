@@ -2,7 +2,7 @@
 
 Setting up and editing the Virtual Console: choosing what a widget controls, and moving, cutting, copying and pasting widgets and undoing those edits. The edit mode fixes came from widgets going missing in regular use (a cut Solo Frame that never came back, widgets vanishing after a move or an undo). In most cases the widget wasn't actually deleted: it ended up outside its frame's visible area (frames clip their contents), on a frame page that is never shown, or somewhere the UI can't reach.
 
-Nothing on this page has been merged upstream yet. One part of the edit mode fixes, copying a widget's keyboard shortcuts, was fixed upstream by the maintainer in [13b2ce2](https://github.com/mcallegari/qlcplus/commit/13b2ce27443d28418028ebe4aa16e972d4302e02).
+The no-pages hang fix has been merged upstream; the rest is still open. One part of the edit mode fixes, copying a widget's keyboard shortcuts, was fixed upstream by the maintainer in [13b2ce2](https://github.com/mcallegari/qlcplus/commit/13b2ce27443d28418028ebe4aa16e972d4302e02).
 
 ## Features and improvements
 
@@ -35,4 +35,4 @@ Nothing on this page has been merged upstream yet. One part of the edit mode fix
   Still to fix: undoing a move into a multi-page frame puts the widget on that frame's current page rather than its original one; IDs of deleted widgets are reused, so a clipboard or undo entry can refer to a different widget; each VC page switch creates new items without freeing the old ones.
   > 🕓 **Upstream:** open, not yet merged, in [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212). The key sequence copy fix was split out as [mcallegari/qlcplus#2224](https://github.com/mcallegari/qlcplus/pull/2224), then closed: the maintainer fixed it in [13b2ce2](https://github.com/mcallegari/qlcplus/commit/13b2ce27443d28418028ebe4aa16e972d4302e02)
 - **Fixed a hang loading a Virtual Console with no pages.** *(Fork [#103](https://github.com/mjcmatrix/qlcplus/pull/103))* Opening a project whose Virtual Console has no pages at all (no `<Frame>` in the file) left QLC+ at 100% CPU with a blank window. QLC+ always saves at least one page itself, so this only hits projects written by hand or by other tools, but it failed silently instead of with an error. Such a project now opens with one empty page.
-  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2222](https://github.com/mcallegari/qlcplus/pull/2222), split out of [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212))
+  > ✅ **Upstream:** merged ([mcallegari/qlcplus#2222](https://github.com/mcallegari/qlcplus/pull/2222), split out of [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212))
