@@ -4,9 +4,13 @@ Welcome to the __qlcplus :star: matrix fork__ :sparkles: wiki
 
 This wiki describes what's been built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 — a browsable summary of the fork's scope, so it's clear what's here and how it differs from upstream.
 
-Everything below is running in regular use on real shows/rehearsals. Most changes are also queued as individual pull requests, or as grouped "bundles", against upstream — each page lists **features and improvements** first and **bug fixes** second, most significant first, with the upstream PR and its state **(at the time of the last update: 2026-10-19)** noted under the entries sent upstream. Entries without an upstream note are still only on the fork.
+Everything below is running in regular use on real shows/rehearsals. Most changes are also queued as individual pull requests, or as grouped "bundles", against upstream — each page lists **features and improvements** first and **bug fixes** second, most significant first, with the upstream PR and its state **(at the time of the last update: 2026-10-21)** noted under the entries sent upstream. Entries without an upstream note are still only on the fork.
 
 Some new or experimental changes are incubated and tested here before being proposed.
+
+### Fork builds
+
+The fork has a release pipeline that builds QLC+ 5 (QML UI) with Qt 6.11.2 for Ubuntu and Debian (AppImage), macOS (dmg) and Windows (installer). A nightly pre-release is published daily when there are new commits, and stable releases are built from `v<upstream version>-matrix.<N>` tags. This is fork-only and is not part of any upstream PR.
 
 ### Features in this fork
 
@@ -24,7 +28,7 @@ The Show Manager editing features, Beats tempo EFX and Show tempo sections are o
 
 The rest of the Virtual Console fixes are open upstream in [#2212](https://github.com/mcallegari/qlcplus/pull/2212). At the maintainer's request, the undo/redo history, no-pages hang and Cue List fixes were split out of it as [#2221](https://github.com/mcallegari/qlcplus/pull/2221), [#2222](https://github.com/mcallegari/qlcplus/pull/2222) and [#2223](https://github.com/mcallegari/qlcplus/pull/2223), all three now merged; the VC key sequence copy fix ([#2224](https://github.com/mcallegari/qlcplus/pull/2224)) was closed because the maintainer fixed it upstream the same day.
 
-A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the audio waveform thread warning, and two code-scan crash fixes, among others. Each page marks which.
+A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the Chaser start tick fix, the audio waveform thread warning, and two code-scan crash fixes, among others. Each page marks which.
 
 ### Key fixes in this fork
 
@@ -35,7 +39,7 @@ A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Man
 * **[Function Manager](Function-Manager#bug-fixes)** — tree corruption when cloning the same Function twice, duplicate rows after a rename, new items landing at the root instead of inside the selection, folders vanishing or duplicating after moves and deletes, Ctrl+click unable to deselect, the drawer toggle disagreeing with the drawer
 * **[Virtual Console](Virtual-Console#bug-fixes)** — widgets lost in edit mode: a crash pasting a frame into its own child, vanishing after a move and its undo, cut/paste onto hidden frame pages, undo after a project load unable to restore page-level widgets, a hang loading a Virtual Console with no pages
 * **[Fixture Library](Fixture-Library#bug-fixes)** — the fixture name painting over its own icon (new and corrected fixture definitions are on the same page)
-* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles — most now sent upstream, six of the fixes already merged
+* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles — most now sent upstream, eleven of the fixes already merged
 
 ### Experimental features
 
