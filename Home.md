@@ -1,49 +1,37 @@
 ## QLC Matrix Fork
 
-Welcome to the __qlcplus :star: matrix fork__ :sparkles: wiki  
+Welcome to the __qlcplus :star: matrix fork__ :sparkles: wiki
 
-This wiki describes what's been built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 — a browsable summary of the fork's scope, so it's clear what's here and how it differs from upstream. Significant new features and changes are tested here before upstream submission gets considered.
-
-Everything below is running in regular use on real shows/rehearsals. Some fixes have been submitted upstream - some accepted, some still pending review.
+This wiki documents what's built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 and how it differs from upstream. Features are tested here, in regular use on real shows and rehearsals, before upstream submission is considered. Each page marks what is merged upstream.
 
 ### Features in this fork
 
-These new features and changes are not yet upstream:
+* **[3D View](3D-View)**: on-demand rendering, frame pacing (experimental), Lumens photometric rendering, beam edge softness, pixel bar lighting, stage curtain, item and stage colours, bulb colour temperature
+* **[Show Manager](Show-Manager)**: Show selector, wheel zoom, box selection, cut/copy/paste, group moves, insert/remove time range, split/join, playback shortcuts, remembered Show and zoom
+* **[Show Tempo Sections](Show-Tempo-Sections)**: per-song BPM sections for beat-synced Chasers and EFX, Chaser tempo converter, BPM auto-detection
+* **[Function Manager](Function-Manager)**: container-from-selection, F2 rename, clone selects copies, Shift+click range and touch multiple selection
+* **[Input/Output](Input-Output)**: per-patch configure button, Replace mode for universe passthrough
+* **[UI Settings](UI-Settings)**: automatic saving, load/save profiles
+* **[Virtual Console](Virtual-Console)**: channel selection panel for Level mode Sliders
 
-* **[3D View](3D-View)** — much cheaper rendering (redraws only on change), a responsive UI while a busy 3D view is open (experimental), photometric (Lumens) rendering, soft beam edges driven by the focus channel, light from pixel bars, a stage curtain mesh, custom item and stage colours, bulb colour temperature
-* **[Show Manager](Show-Manager)** — Show selector in the toolbar, mouse wheel zoom, box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and per-Show zoom
-* **[Show Tempo Sections](Show-Tempo-Sections)** — per-song BPM sections for beat-synced Chasers across a Show, a Chaser tempo converter, and BPM auto-detection from the audio
-* **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies, Shift+click range selection, and a touch multiple selection mode shared by all the lists
-* **[Input/Output](Input-Output)** — a configure button on every input and output patch, opening just that plugin's settings, and a Replace mode for universe passthrough so a mirroring QLC+ can follow its input exactly
-* **[UI Settings](UI-Settings)** — automatic saving, and load/save profiles for sharing a UI setup between machines
-* **[Virtual Console](Virtual-Console)** — a channel selection panel for Level mode Sliders, with search, type filters and a list of the channels already controlled
+### Fixes
 
-The Show Manager editing features, Beats tempo EFX and Show tempo sections are open upstream as three dependent PRs ([#2216](https://github.com/mcallegari/qlcplus/pull/2216), [#2217](https://github.com/mcallegari/qlcplus/pull/2217), [#2218](https://github.com/mcallegari/qlcplus/pull/2218)).
+* **[Engine and Playback Fixes](Engine-and-Playback-Fixes)**: DMX output timing, paused faders, Chaser step timing, Show audio sync, channel modifiers, app-wide UI fixes
+* **[Input/Output](Input-Output#bug-fixes)**, **[Show Manager](Show-Manager#bug-fixes)**, **[3D View](3D-View#bug-fixes)**, **[Function Manager](Function-Manager#bug-fixes)**, **[Virtual Console](Virtual-Console#bug-fixes)**, **[Fixture Library](Fixture-Library#bug-fixes)**
+* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)**: 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, each reproduced before fixing; 26 fixed in nine bundles, most sent upstream (eleven fixes merged)
 
-The rest of the Virtual Console fixes are open upstream in [#2212](https://github.com/mcallegari/qlcplus/pull/2212). At the maintainer's request, the undo/redo history, no-pages hang and Cue List fixes were split out of it as [#2221](https://github.com/mcallegari/qlcplus/pull/2221), [#2222](https://github.com/mcallegari/qlcplus/pull/2222) and [#2223](https://github.com/mcallegari/qlcplus/pull/2223), all three now merged; the VC key sequence copy fix ([#2224](https://github.com/mcallegari/qlcplus/pull/2224)) was closed because the maintainer fixed it upstream the same day.
+### Upstream PRs
 
-A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the Chaser start tick fix, the audio waveform thread warning, and two code-scan crash fixes, among others. Each page marks which.
-
-### Key fixes in this fork
-
-* **[Engine and Playback Fixes](Engine-and-Playback-Fixes)** — DMX output delayed by a busy UI (e.g. a heavy 3D view), paused faders that never finished fading out or were left stuck by a paused Chaser, a one-tick flash of the next step at the end of Chaser items, a VC Adjust slider stopping a just-restarted Function, a Show's clock starting before its audio was audible, channel modifiers quietly deleted from the project file, plus app-wide UI fixes (mouse wheel changing combo box values, a crash opening one Function editor over another)
-* **[Input/Output](Input-Output#bug-fixes)** — the app appearing to hang after configuring a universe's outputs when two different plugins were patched to it
-* **[Show Manager](Show-Manager#bug-fixes)** — a crash when the open Show was deleted by Undo, runaway zoom and timeline memory use, items refusing to sit back to back, snap edges misplaced on mixed tempo types
-* **[3D View](3D-View#bug-fixes)** — incorrect lighting angles from an unnormalised G-buffer normal, render quality changes not taking effect until the view was re-entered, the camera off-centring behind the settings panel
-* **[Function Manager](Function-Manager#bug-fixes)** — tree corruption when cloning the same Function twice, duplicate rows after a rename, new items landing at the root instead of inside the selection, folders vanishing or duplicating after moves and deletes, Ctrl+click unable to deselect, the drawer toggle disagreeing with the drawer
-* **[Virtual Console](Virtual-Console#bug-fixes)** — widgets lost in edit mode: a crash pasting a frame into its own child, vanishing after a move and its undo, cut/paste onto hidden frame pages, undo after a project load unable to restore page-level widgets, a hang loading a Virtual Console with no pages
-* **[Fixture Library](Fixture-Library#bug-fixes)** — the fixture name painting over its own icon (new and corrected fixture definitions are on the same page)
-* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles — most now sent upstream, eleven of the fixes already merged
+* Show Manager editing, Beats tempo EFX and Show tempo sections: [#2216](https://github.com/mcallegari/qlcplus/pull/2216), [#2217](https://github.com/mcallegari/qlcplus/pull/2217), [#2218](https://github.com/mcallegari/qlcplus/pull/2218) (dependent, in that order)
+* Virtual Console fixes: [#2212](https://github.com/mcallegari/qlcplus/pull/2212) open. Split out at the maintainer's request and merged: [#2221](https://github.com/mcallegari/qlcplus/pull/2221), [#2222](https://github.com/mcallegari/qlcplus/pull/2222), [#2223](https://github.com/mcallegari/qlcplus/pull/2223). [#2224](https://github.com/mcallegari/qlcplus/pull/2224) closed (fixed upstream)
+* Merged: LED Bar (Beams) rendering, Show Manager auto-paging and preview memory, Function tree rename fixes, paused fader fix, Chaser start tick fix, audio waveform thread warning, and code-scan fixes
 
 ### Experimental features
 
-* **3D View → Lumens (Rendering setting).** Renders the 3D view photometrically — each fixture scaled by its real light output and falling off with distance — instead of every fixture emitting the same flat light. Off by default; existing projects are unaffected. See [3D View](3D-View).
-* **3D View → Output trim (per fixture).** A manual 0–400% correction on top of Lumens, for fixtures whose datasheet output doesn't match how bright they look in the room. Only appears when Lumens is on. Still an open PR on the fork, not yet merged. See [3D View](3D-View).
-
-* **3D View → Frame pacing.** Keeps the UI responsive while a busy 3D view is open by limiting how often the 3D scene changes to what the GPU can draw without stalling the UI. On by default; `QLCPLUS_3D_PACER=0` turns it off. Merged on the fork, still being tested on a real rig. See [3D View](3D-View).
-
-Everything else here is in daily production use, not flagged experimental.
+* **3D View → Lumens** (Rendering setting): photometric rendering. Off by default.
+* **3D View → Output trim** (per fixture): 0–400% correction on top of Lumens. Fork PR still open.
+* **3D View → Frame pacing**: keeps the UI responsive under a busy 3D view. On by default; `QLCPLUS_3D_PACER=0` disables it. Merged on the fork, still being tested on a real rig.
 
 ### Fork builds
 
-The fork has a release pipeline that builds QLC+ 5 (QML UI) with Qt 6.11.2 for Ubuntu and Debian (AppImage), macOS (dmg) and Windows (installer). A nightly pre-release is published daily when there are new commits, and stable releases are built from `v<upstream version>-matrix.<N>` tags. This is fork-only and is not part of any upstream PR.
+The fork builds QLC+ 5 (QML UI) with Qt 6.11.2 for Ubuntu and Debian (AppImage), macOS (dmg) and Windows (installer). Nightly pre-releases are published daily when there are new commits; stable releases are built from `v<upstream version>-matrix.<N>` tags. Fork-only.

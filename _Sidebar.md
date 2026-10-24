@@ -9,7 +9,6 @@
 - [Bug fixes](Show-Manager#bug-fixes)
 
 **[Show Tempo Sections](Show-Tempo-Sections)**
-- [The problem](Show-Tempo-Sections#the-problem)
 - [Features](Show-Tempo-Sections#features-and-improvements)
 
 **[Function Manager](Function-Manager)**
