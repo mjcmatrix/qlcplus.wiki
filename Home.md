@@ -2,15 +2,9 @@
 
 Welcome to the __qlcplus :star: matrix fork__ :sparkles: wiki  
 
-This wiki describes what's been built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 — a browsable summary of the fork's scope, so it's clear what's here and how it differs from upstream.
+This wiki describes what's been built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 — a browsable summary of the fork's scope, so it's clear what's here and how it differs from upstream. Significant new features and changes are tested here before upstream submission gets considered.
 
-Everything below is running in regular use on real shows/rehearsals. Most changes are also queued as individual pull requests, or as grouped "bundles", against upstream — each page lists **features and improvements** first and **bug fixes** second, most significant first, with the upstream PR and its state **(at the time of the last update: 2026-10-21)** noted under the entries sent upstream. Entries without an upstream note are still only on the fork.
-
-Some new or experimental changes are incubated and tested here before being proposed.
-
-### Fork builds
-
-The fork has a release pipeline that builds QLC+ 5 (QML UI) with Qt 6.11.2 for Ubuntu and Debian (AppImage), macOS (dmg) and Windows (installer). A nightly pre-release is published daily when there are new commits, and stable releases are built from `v<upstream version>-matrix.<N>` tags. This is fork-only and is not part of any upstream PR.
+Everything below is running in regular use on real shows/rehearsals. Some fixes have been submitted upstream - some accepted, some still pending review.
 
 ### Features in this fork
 
@@ -49,3 +43,7 @@ A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Man
 * **3D View → Frame pacing.** Keeps the UI responsive while a busy 3D view is open by limiting how often the 3D scene changes to what the GPU can draw without stalling the UI. On by default; `QLCPLUS_3D_PACER=0` turns it off. Merged on the fork, still being tested on a real rig. See [3D View](3D-View).
 
 Everything else here is in daily production use, not flagged experimental.
+
+### Fork builds
+
+The fork has a release pipeline that builds QLC+ 5 (QML UI) with Qt 6.11.2 for Ubuntu and Debian (AppImage), macOS (dmg) and Windows (installer). A nightly pre-release is published daily when there are new commits, and stable releases are built from `v<upstream version>-matrix.<N>` tags. This is fork-only and is not part of any upstream PR.
