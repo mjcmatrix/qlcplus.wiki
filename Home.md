@@ -4,7 +4,7 @@ Welcome to the __qlcplus :star: matrix fork__ :sparkles: wiki
 
 This wiki describes what's been built on this fork of [QLC+](https://github.com/mcallegari/qlcplus) 5 — a browsable summary of the fork's scope, so it's clear what's here and how it differs from upstream. Significant new features and changes are tested here before upstream submission gets considered.
 
-Everything below is running in regular use on real shows/rehearsals. Some fixes have been submitted upstream - some accepted, some still pending review.
+Everything below has had regular use in real shows and rehearsals. Some improvements have been submitted upstream. Some have been accepted, some are still in the queue pending review.
 
 ### Features in this fork
 
