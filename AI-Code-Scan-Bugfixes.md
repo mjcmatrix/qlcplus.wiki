@@ -1,15 +1,19 @@
 # AI Code Scan Bugfixes
 
-Correctness fixes from an AI-assisted code scan of the fork (2026-09-28), nearly all in code inherited from upstream. No new features.
+Bugs found by an AI-assisted code scan of the fork on 2026-09-28, and the fix bundles raised for them. Unlike the other pages, nothing here is a new feature: these are correctness fixes, nearly all in code inherited from upstream.
 
-## Scan summary
+## How the scan was done
 
-- **Scope:** `qmlui` and `engine`. The QtWidgets v4 UI (`ui/`), plugins and webaccess were not scanned.
-- **Method:** targeted pattern searches (unchecked lookups and casts, sign extension, bounds, division by zero, locks and lifetimes), then close reading of the riskiest files.
-- **Verification:** every fixed bug was reproduced on unmodified `upstream/master`, in the app (headless, `xdotool`) or by a regression unit test that fails on upstream. Otherwise marked *code review*.
-- **Tests:** the engine suite passes on `upstream/master` and the fork's `master`, except `qlcfile` and `rgbtext`, which fail on unmodified upstream (test environment). The `rgbtext` Qt 6.11 failure is fixed in fork [#122](https://github.com/mjcmatrix/qlcplus/pull/122) and ✅ [mcallegari/qlcplus#2219](https://github.com/mcallegari/qlcplus/pull/2219).
+- **Scope:** `qmlui` (the QLC+ 5 UI) and `engine`. The QtWidgets v4 UI (`ui/`), plugins and webaccess were not scanned.
+- **Method:** targeted, not exhaustive. Pattern searches (lookups used without a null check, unchecked casts, signed-byte sign extension, index bounds, divisions by values that can be zero, lock and lifetime issues), then close reading of the riskiest files: the Function Manager tree, undo/redo, VC Cue List and Frame, Simple Desk, ShowRunner, ChaserRunner, GenericFader/FadeChannel, Universe, Scene, Collection, EFX, RGB Matrix, Doc and MasterTimer.
+- **Verification:** every fixed bug was first reproduced on unmodified `upstream/master`, either in the running app (headless session driven by `xdotool`) or with a regression unit test that fails on upstream and passes with the fix. Where neither was practical, the finding is marked *code review*.
+- **Tests:** the full engine unit test suite passes with all bundles applied, on both `upstream/master` and the fork's `master`. The exceptions are `qlcfile` and `rgbtext`, which fail the same way on unmodified upstream (test resources and fonts in the test environment). The `rgbtext` failure with Qt 6.11 has since been fixed on the fork ([#122](https://github.com/mjcmatrix/qlcplus/pull/122)) and sent upstream as [mcallegari/qlcplus#2219](https://github.com/mcallegari/qlcplus/pull/2219), merged ✅.
 
-Columns: **Confidence** = how sure the scan was before verifying; **Patch risk** = likelihood the fix disturbs something else; **Verified** = how the bug was confirmed on upstream; **Origin** = where the code came from, per `git blame`.
+Column meanings:
+- **Confidence**: how sure the scan was that the defect is real before verifying it.
+- **Patch risk**: how likely the fix is to disturb something else.
+- **Verified**: how the bug was confirmed on upstream.
+- **Origin**: where the buggy code came from, per `git blame`.
 
 ## Findings
 
@@ -68,18 +72,18 @@ Columns: **Confidence** = how sure the scan was before verifying; **Patch risk**
 
 ## Bundles for upstream
 
-Each bundle is a fork PR branched from `upstream/master`, each fix with a regression or app test.
+Each bundle is a fork PR for review first. All are branched from `upstream/master`, with a regression test or an app test for every fix, so they can go upstream as they are.
 
-| Fork PR | Title | Fixes | Upstream |
-|---|---|---|---|
-| [#80](https://github.com/mjcmatrix/qlcplus/pull/80) | qmlui: fix Function Manager tree when folder and Function share a name | 1, 2, 7, 8, A | Not sent: conflicts with now-merged [#2175](https://github.com/mcallegari/qlcplus/pull/2175) ✅ |
-| [#81](https://github.com/mjcmatrix/qlcplus/pull/81) | qmlui: fix Tardis undo/redo history handling | 3, 3b, 4 | [#2221](https://github.com/mcallegari/qlcplus/pull/2221) ✅ (split from [#2212](https://github.com/mcallegari/qlcplus/pull/2212) 🕓); VC fixes rely on it |
-| [#82](https://github.com/mjcmatrix/qlcplus/pull/82) | qmlui: fix Cue List previous/next step when not playing | 5 | [#2223](https://github.com/mcallegari/qlcplus/pull/2223) ✅ (split from #2212) |
-| [#83](https://github.com/mjcmatrix/qlcplus/pull/83) | qmlui: fix 2D fixture distribution, Simple Desk sign extension, ListModel bounds | 6, 9, 10, B | [#2213](https://github.com/mcallegari/qlcplus/pull/2213) ✅ (with Q1) |
-| [#84](https://github.com/mjcmatrix/qlcplus/pull/84) | engine: fix Show items sharing a Function and beat items on mid-way start | E1, E9 | [#2203](https://github.com/mcallegari/qlcplus/pull/2203) 🕓 |
-| [#85](https://github.com/mjcmatrix/qlcplus/pull/85) | engine: fix running Functions using deleted groups and fixtures | E2, E8 | [#2202](https://github.com/mcallegari/qlcplus/pull/2202) 🕓 |
-| [#86](https://github.com/mjcmatrix/qlcplus/pull/86) | engine: keep universe channel setup in step with fixture patching | E3 | [#2204](https://github.com/mcallegari/qlcplus/pull/2204) 🕓 |
-| [#87](https://github.com/mjcmatrix/qlcplus/pull/87) | engine/qmlui: fix random Chasers, Collection/EFX durations and a crash | E4, E5, E6, E10, E11, Q1 | Split: E11 [#2208](https://github.com/mcallegari/qlcplus/pull/2208) ✅, E10 [#2211](https://github.com/mcallegari/qlcplus/pull/2211) ✅, E4+E5 [#2209](https://github.com/mcallegari/qlcplus/pull/2209) 🕓, E6 [#2210](https://github.com/mcallegari/qlcplus/pull/2210) 🕓 |
-| [#88](https://github.com/mjcmatrix/qlcplus/pull/88) | qmlui: don't lose VC Frame widgets when reducing the pages number | Q2, Q2b | In [#2212](https://github.com/mcallegari/qlcplus/pull/2212) 🕓 with the VC fixes from [#93](https://github.com/mjcmatrix/qlcplus/pull/93) and [#70](https://github.com/mjcmatrix/qlcplus/pull/70) ([#103](https://github.com/mjcmatrix/qlcplus/pull/103) split out as [#2222](https://github.com/mcallegari/qlcplus/pull/2222) ✅) |
+| Fork PR | Upstream branch | Title | Fixes | Notes |
+|---|---|---|---|---|
+| [#80](https://github.com/mjcmatrix/qlcplus/pull/80) | `fix-functiontree-name-clash` | qmlui: fix Function Manager tree when folder and Function share a name | 1, 2, 7, 8, A | One-line conflict with [mcallegari/qlcplus#2175](https://github.com/mcallegari/qlcplus/pull/2175), now merged upstream, (both add `return` on the same line). Fork PR uses `fork/fix-functiontree-name-clash`, adapted to the fork's Function Manager |
+| [#81](https://github.com/mjcmatrix/qlcplus/pull/81) | `fix-tardis-history` | qmlui: fix Tardis undo/redo history handling | 3, 3b, 4 | Sent upstream in [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212), then split out at the maintainer's request as [mcallegari/qlcplus#2221](https://github.com/mcallegari/qlcplus/pull/2221), merged ✅. The VC fixes still in #2212 rely on it |
+| [#82](https://github.com/mjcmatrix/qlcplus/pull/82) | `fix-cuelist-prev-when-stopped` | qmlui: fix Cue List previous/next step when not playing | 5 | Sent upstream in [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212), then split out as [mcallegari/qlcplus#2223](https://github.com/mcallegari/qlcplus/pull/2223), merged ✅ |
+| [#83](https://github.com/mjcmatrix/qlcplus/pull/83) | `fix-qmlui-value-bounds` | qmlui: fix 2D fixture distribution, Simple Desk sign extension and ListModel bounds | 6, 9, 10, B | Sent upstream in [mcallegari/qlcplus#2213](https://github.com/mcallegari/qlcplus/pull/2213) with Q1, merged ✅ |
+| [#84](https://github.com/mjcmatrix/qlcplus/pull/84) | `fix-showrunner-shared-functions` | engine: fix Show items sharing a Function and beat items on mid-way start | E1, E9 | Fork PR uses `fork/fix-showrunner-shared-functions`, adapted to the fork's tempo map and output hold. The second half of a split Chaser restarts from step 1 (as a separate item does). Sent upstream as [mcallegari/qlcplus#2203](https://github.com/mcallegari/qlcplus/pull/2203) 🕓 open |
+| [#85](https://github.com/mjcmatrix/qlcplus/pull/85) | `fix-running-function-stale-refs` | engine: fix running Functions using deleted groups and fixtures | E2, E8 | Sent upstream as [mcallegari/qlcplus#2202](https://github.com/mcallegari/qlcplus/pull/2202) 🕓 open |
+| [#86](https://github.com/mjcmatrix/qlcplus/pull/86) | `fix-universe-fixture-patching` | engine: keep universe channel setup in step with fixture patching | E3 | Changes output behaviour after moving or deleting fixtures, towards what a freshly loaded project does. Sent upstream as [mcallegari/qlcplus#2204](https://github.com/mcallegari/qlcplus/pull/2204) 🕓 open |
+| [#87](https://github.com/mjcmatrix/qlcplus/pull/87) | `fix-small-engine-qmlui` | engine/qmlui: fix random Chasers, Collection/EFX durations and a crash | E4, E5, E6, E10, E11, Q1 | Fork PR uses `fork/fix-small-engine-qmlui`, merged with the fork's tempo map ChaserRunner. Sent upstream split in four: E11 [mcallegari/qlcplus#2208](https://github.com/mcallegari/qlcplus/pull/2208) ✅ merged, E10 [mcallegari/qlcplus#2211](https://github.com/mcallegari/qlcplus/pull/2211) ✅ merged, E4 and E5 [mcallegari/qlcplus#2209](https://github.com/mcallegari/qlcplus/pull/2209) 🕓 open, E6 [mcallegari/qlcplus#2210](https://github.com/mcallegari/qlcplus/pull/2210) 🕓 open |
+| [#88](https://github.com/mjcmatrix/qlcplus/pull/88) | `fix-vcframe-page-reduction` | qmlui: don't lose VC Frame widgets when reducing the pages number | Q2, Q2b | Widgets are never deleted: the pages can't go below the highest page with widgets. In [mcallegari/qlcplus#2212](https://github.com/mcallegari/qlcplus/pull/2212) 🕓 open, with the VC fixes from [#93](https://github.com/mjcmatrix/qlcplus/pull/93) and [#70](https://github.com/mjcmatrix/qlcplus/pull/70) ([#103](https://github.com/mjcmatrix/qlcplus/pull/103) was split out as [mcallegari/qlcplus#2222](https://github.com/mcallegari/qlcplus/pull/2222), merged ✅) |
 
-¹ #80, #84 and #87 have `fork/` variants adapted to the fork's Function Manager, tempo map and ChaserRunner. #84: the second half of a split Chaser restarts from step 1, as a separate item does. #86 changes output behaviour after moving or deleting fixtures towards that of a freshly loaded project. #88 never deletes widgets: pages can't go below the highest page with widgets.
+> 🔀 **Upstream:** mixed — see the Notes column. Of the bundles, only #80 (which conflicts with the now merged [#2175](https://github.com/mcallegari/qlcplus/pull/2175)) has not been sent; two single-fix PRs (E10, E11), the Tardis history and Cue List PRs ([#2221](https://github.com/mcallegari/qlcplus/pull/2221), [#2223](https://github.com/mcallegari/qlcplus/pull/2223)) and the value bounds PR ([#2213](https://github.com/mcallegari/qlcplus/pull/2213)) have merged and the rest are open
