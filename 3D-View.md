@@ -92,13 +92,11 @@ Nothing to configure — this is just how LED Bar (Pixels) fixtures render from 
 
 *(Pictured under Beam edge softness above, lit by a fixture with a soft beam edge.)*
 
-**Custom item name and base colour.** *(Fork [#19](https://github.com/mjcmatrix/qlcplus/pull/19))* A custom item (e.g. a curtain or backdrop mesh) can now be given its own name and a base colour that tints the mesh's own materials without flattening their shading — so the same mesh can be a red curtain here and a black backdrop there.
+**Custom item name and base colour.** *(Fork [#19](https://github.com/mjcmatrix/qlcplus/pull/19))* A custom item (e.g. a curtain or backdrop mesh) can be given its own name and a base colour, so the same mesh can be a red curtain here and a black backdrop there.
 
-*How to use it:* select a custom item (in the 3D view, or its row in the settings panel's **Custom items** list) — the **Name** field and a colour swatch appear above the list. Click the swatch to open the colour picker; the colour applies to every item in the selection. The Name field only enables for a single selected item, since a name identifies one item and a colour can be shared by many. Leaving the colour at its default renders the mesh exactly as it always did.
+*How to use it:* select custom items (in the 3D view, or in the settings panel's **Custom items** list), then use the list toolbar: the rename button names the selected item, the colour button picks a base colour for all the selected items, and the eraser restores their original mesh colours. Each row shows its item's colour.
 
-<!-- TODO: screenshot/clip: two identical curtain meshes, one uncoloured and one recoloured red, showing the folds still shade correctly -->
-
-> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2128](https://github.com/mcallegari/qlcplus/pull/2128))
+> ✅ **Upstream:** in upstream as the maintainer's own commit [d2732cf](https://github.com/mcallegari/qlcplus/commit/d2732cf17d149ffe5d8a33522e52690f3806e200), which superseded [mcallegari/qlcplus#2128](https://github.com/mcallegari/qlcplus/pull/2128). The fork now uses the upstream version
 
 **Base colour for the built-in stage.** *(Fork [#76](https://github.com/mjcmatrix/qlcplus/pull/76))* The four built-in stages (Simple, Box, Rock, Theatre) were a fixed light grey, which reflects a lot of light and reads nothing like a black box or a dark deck. A **Color** row in the settings panel's **Environment** section now sets the stage's base colour, defaulting to that same light grey so existing projects render unchanged.
 
@@ -119,7 +117,7 @@ Nothing to configure — it applies wherever a fixture definition declares a col
 - **Multi-head RGBW colour compositing.** *(Fork [#64](https://github.com/mjcmatrix/qlcplus/pull/64))* A single-mesh fixture (e.g. a moving head with several independently addressable RGBW zones under one lens) used to show only the last head's colour in the 3D view, with the others silently dropped. The heads are now composited into one intensity-weighted colour.
   > ➖ **Upstream:** fork-only, not sent
 - **3D view/custom items selection sync and property fixes.** *(Fork [#18](https://github.com/mjcmatrix/qlcplus/pull/18), [#25](https://github.com/mjcmatrix/qlcplus/pull/25), [#26](https://github.com/mjcmatrix/qlcplus/pull/26), [#33](https://github.com/mjcmatrix/qlcplus/pull/33), [#35](https://github.com/mjcmatrix/qlcplus/pull/35))* A bundle of related fixes: the 3D view selection and the custom items list now stay in sync; Position/Rotation/Scale fields no longer show stale values after a shrinking multi-selection or an undo/redo; mixed fixture + custom item selections move relatively instead of all teleporting to one typed value; plain clicks behave consistently; a selected fixture is now highlighted in the Fixtures panel as soon as it opens.
-  > 🔀 **Upstream:** mixed — [#2127](https://github.com/mcallegari/qlcplus/pull/2127) open, [#2130](https://github.com/mcallegari/qlcplus/pull/2130) ❌ closed, superseded by later work, [#2131](https://github.com/mcallegari/qlcplus/pull/2131) ❌ closed, superseded by an upstream commit
+  > 🔀 **Upstream:** mixed — [#2127](https://github.com/mcallegari/qlcplus/pull/2127) ❌ closed, superseded by the upstream commit [d2732cf](https://github.com/mcallegari/qlcplus/commit/d2732cf17d149ffe5d8a33522e52690f3806e200), [#2130](https://github.com/mcallegari/qlcplus/pull/2130) ❌ closed, superseded by later work, [#2131](https://github.com/mcallegari/qlcplus/pull/2131) ❌ closed, superseded by an upstream commit
 - Fixed the 3D view rendering underneath the settings panel, off-centring the camera on a partly hidden area. *(Fork [#33](https://github.com/mjcmatrix/qlcplus/pull/33))*
 - Rebuild the 3D view frame graph when the render quality changes, so switching quality takes effect immediately instead of only on next view entry. *(Fork [#29](https://github.com/mjcmatrix/qlcplus/pull/29))*
   > ✅ **Upstream:** merged ([#2132](https://github.com/mcallegari/qlcplus/pull/2132))

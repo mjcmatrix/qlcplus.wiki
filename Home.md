@@ -10,7 +10,7 @@ Everything below has had regular use in real shows and rehearsals. Some improvem
 
 These new features and changes are not yet upstream:
 
-* **[3D View](3D-View)** — much cheaper rendering (redraws only on change), a responsive UI while a busy 3D view is open (experimental), photometric (Lumens) rendering, soft beam edges driven by the focus channel, light from pixel bars, a stage curtain mesh, custom item and stage colours, bulb colour temperature
+* **[3D View](3D-View)** — much cheaper rendering (redraws only on change), a responsive UI while a busy 3D view is open (experimental), photometric (Lumens) rendering, soft beam edges driven by the focus channel, light from pixel bars, a stage curtain mesh, a base colour for the built-in stage, bulb colour temperature
 * **[Show Manager](Show-Manager)** — Show selector in the toolbar, mouse wheel zoom, box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and per-Show zoom
 * **[Show Tempo Sections](Show-Tempo-Sections)** — per-song BPM sections for beat-synced Chasers across a Show, a Chaser tempo converter, and BPM auto-detection from the audio
 * **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies, Shift+click range selection, and a touch multiple selection mode shared by all the lists
@@ -22,7 +22,7 @@ The Show Manager editing features, Beats tempo EFX and Show tempo sections are o
 
 The rest of the Virtual Console fixes are open upstream in [#2212](https://github.com/mcallegari/qlcplus/pull/2212). At the maintainer's request, the undo/redo history, no-pages hang and Cue List fixes were split out of it as [#2221](https://github.com/mcallegari/qlcplus/pull/2221), [#2222](https://github.com/mcallegari/qlcplus/pull/2222) and [#2223](https://github.com/mcallegari/qlcplus/pull/2223), all three now merged; the VC key sequence copy fix ([#2224](https://github.com/mcallegari/qlcplus/pull/2224)) was closed because the maintainer fixed it upstream the same day.
 
-A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the Chaser start tick fix, the audio waveform thread warning, and two code-scan crash fixes, among others. Each page marks which.
+A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the Chaser start tick fix, the audio waveform thread warning, custom 3D item names and colours (as the maintainer's own version), and several code-scan fixes, among others. Each page marks which.
 
 ### Key fixes in this fork
 
@@ -33,7 +33,7 @@ A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Man
 * **[Function Manager](Function-Manager#bug-fixes)** — tree corruption when cloning the same Function twice, duplicate rows after a rename, new items landing at the root instead of inside the selection, folders vanishing or duplicating after moves and deletes, Ctrl+click unable to deselect, the drawer toggle disagreeing with the drawer
 * **[Virtual Console](Virtual-Console#bug-fixes)** — widgets lost in edit mode: a crash pasting a frame into its own child, vanishing after a move and its undo, cut/paste onto hidden frame pages, undo after a project load unable to restore page-level widgets, a hang loading a Virtual Console with no pages
 * **[Fixture Library](Fixture-Library#bug-fixes)** — the fixture name painting over its own icon (new and corrected fixture definitions are on the same page)
-* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles — most now sent upstream, eleven of the fixes already merged
+* **[AI Code Scan Bugfixes](AI-Code-Scan-Bugfixes)** — 27 upstream bugs found by an AI-assisted scan of the QLC+ 5 UI and engine, most reproduced in the app or a unit test before fixing: Show items sharing a Function never playing, a folder vanishing when a same-named Function is deleted, undo replaying undone actions, a running RGB Matrix using its deleted group, moved fixtures keeping their channel setup at the old address, VC Frame widgets lost on removed pages. 26 of them fixed, in nine bundles — most now sent upstream, sixteen of the fixes already merged
 
 ### Experimental features
 

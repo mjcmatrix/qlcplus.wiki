@@ -80,7 +80,7 @@ Both insert and remove stay blocked while the Show is running *or* merely paused
 ## Bug fixes
 
 - Fixed the play and stop buttons turning grey after resuming a paused Show whose cursor had been moved, although the Show was playing; they stayed grey (but still worked) until the next pause or stop. *(Fork [#112](https://github.com/mjcmatrix/qlcplus/pull/112))*
-  > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2214](https://github.com/mcallegari/qlcplus/pull/2214))
+  > ✅ **Upstream:** merged ([mcallegari/qlcplus#2214](https://github.com/mcallegari/qlcplus/pull/2214))
 - Fixed a crash when the Show open in the Show Manager is deleted by any route other than the Functions panel delete button (e.g. undoing the Show's creation). *(Fork [#36](https://github.com/mjcmatrix/qlcplus/pull/36))*
 - Fixed a NaN timeline header position (and the GPU-hang risk it carried) when the visible timeline area collapses to zero width. *(Fork [#40](https://github.com/mjcmatrix/qlcplus/pull/40))*
   > ✅ **Upstream:** merged ([mcallegari/qlcplus#2171](https://github.com/mcallegari/qlcplus/pull/2171))
