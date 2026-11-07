@@ -8,9 +8,9 @@ Entries marked ✅ have been merged upstream; the rest are still only on the for
 
 ## Features and improvements
 
-**Show selector in the toolbar.** *(Fork [#98](https://github.com/mjcmatrix/qlcplus/pull/98))* The toolbar's "Name" text box becomes a combined drop-down and name editor. The drop-down lists every Show in the workspace and opens the one picked, so switching between Shows no longer means going back to the Function Manager; typing in the same field still renames the Show being edited.
+**Show selector in the toolbar.** *(Fork [#98](https://github.com/mjcmatrix/qlcplus/pull/98), [#130](https://github.com/mjcmatrix/qlcplus/pull/130))* The toolbar's "Name" text box becomes a drop-down of every Show in the workspace, with a rename button next to it. Picking a Show opens it, so switching between Shows no longer means going back to the Function Manager.
 
-*How to use it:* click the arrow at the right of the **Show** box to drop down the list of Shows, sorted by name, with the one currently open highlighted — click any entry to open it. To rename the open Show, click into the text part of the box and type; the new name is applied when you press **Return** or click away, as a single undo step. With no Show open the box is empty but the drop-down still works, so it doubles as the quickest way to open one.
+*How to use it:* click anywhere on the **Show** box to drop down the list of Shows, sorted by name, with the one currently open highlighted — click any entry to open it. To rename the open Show, click the rename button next to the box, type the new name and press **Return**; the rename is a single undo step. With no Show open the box is empty and the rename button is disabled, but the drop-down still works, so it doubles as the quickest way to open one.
 
 ![The Show box in the Show Manager toolbar, with its drop-down open listing the Shows in the workspace](images/show-selector.png)
 
