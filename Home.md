@@ -14,7 +14,7 @@ These new features and changes are not yet upstream:
 * **[Show Manager](Show-Manager)** — Show selector in the toolbar, mouse wheel zoom, box selection, cut/copy/paste, group moves with axis lock, insert/remove time range, split and join items, playback shortcuts, remembered Show and per-Show zoom
 * **[Show Tempo Sections](Show-Tempo-Sections)** — per-song BPM sections for beat-synced Chasers across a Show, a Chaser tempo converter, and BPM auto-detection from the audio
 * **[Function Manager](Function-Manager)** — container-from-selection, F2 rename, clone/duplicate selects the copies, Shift+click range selection, and a touch multiple selection mode shared by all the lists
-* **[Input/Output](Input-Output)** — a configure button on every input and output patch, opening just that plugin's settings, and a Replace mode for universe passthrough so a mirroring QLC+ can follow its input exactly
+* **[Input/Output](Input-Output)** — a configure button on every input and output patch, opening just that plugin's settings
 * **[UI Settings](UI-Settings)** — automatic saving, and load/save profiles for sharing a UI setup between machines
 * **[Virtual Console](Virtual-Console)** — a channel selection panel for Level mode Sliders, with search, type filters and a list of the channels already controlled
 
@@ -22,7 +22,7 @@ The Show Manager editing features, Beats tempo EFX and Show tempo sections are o
 
 The Virtual Console fixes are all upstream now: [#2212](https://github.com/mcallegari/qlcplus/pull/2212) and the undo/redo history, no-pages hang and Cue List fixes split out of it ([#2221](https://github.com/mcallegari/qlcplus/pull/2221), [#2222](https://github.com/mcallegari/qlcplus/pull/2222), [#2223](https://github.com/mcallegari/qlcplus/pull/2223)) have merged; the VC key sequence copy fix ([#2224](https://github.com/mcallegari/qlcplus/pull/2224)) was closed because the maintainer fixed it upstream the same day.
 
-A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the Chaser start tick fix, the audio waveform thread warning, custom 3D item names and colours (as the maintainer's own version), the Virtual Console widget and Adjust slider fixes, and most of the code-scan fixes, among others. Each page marks which.
+A few items *have* made it upstream — LED Bar (Beams) beam rendering, Show Manager auto-paging and its preview memory fix, the Function tree rename fixes, the paused fader fix, the Chaser start tick fix, the audio waveform thread warning, custom 3D item names and colours (as the maintainer's own version), persisted 3D view Rendering settings, passthrough modes (as the maintainer's own version), the Virtual Console widget and Adjust slider fixes, and most of the code-scan fixes, among others. Each page marks which.
 
 ### Key fixes in this fork
 

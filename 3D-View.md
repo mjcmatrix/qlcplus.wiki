@@ -82,10 +82,10 @@ Nothing to configure — this is just how LED Bar (Pixels) fixtures render from 
 
 <!-- TODO: screenshot/clip isolating just this setting (the page intro image shows it combined with several other changes) -->
 
-> ➖ **Upstream:** not yet sent individually (part of the persisted-rendering-settings chain)
+> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2117](https://github.com/mcallegari/qlcplus/pull/2117))
 
-**Rendering settings persist in the project.** *(Fork [#2](https://github.com/mjcmatrix/qlcplus/pull/2))* Quality, Ambient light, Smoke amount and Show FPS now survive a restart instead of reverting to defaults every launch.
-> 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2116](https://github.com/mcallegari/qlcplus/pull/2116))
+**Rendering settings persist in the project.** *(Fork [#2](https://github.com/mjcmatrix/qlcplus/pull/2))* Quality, Ambient light, Smoke amount and Show FPS now survive a restart instead of reverting to defaults every launch, and so does the lock of the custom item **Scale** fields.
+> ✅ **Upstream:** merged ([mcallegari/qlcplus#2116](https://github.com/mcallegari/qlcplus/pull/2116))
 
 **Stage curtain custom item.** *(Fork [#6](https://github.com/mjcmatrix/qlcplus/pull/6))* A pleated stage curtain mesh, available through Custom items like any other environment object, with tiling so it can be widened across a stage without stretching its pleats.
 > 🕓 **Upstream:** open, not yet merged ([mcallegari/qlcplus#2119](https://github.com/mcallegari/qlcplus/pull/2119))
